@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Impactful Solutions Rwanda, CBC — Where Children Thrive and Communities Rise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — ISR CBC  (UGHE-inspired, Enhanced)
+   ============================================================ */
+:root{
+  --navy:        #0a2342;
+  --navy-light:  #133060;
+  --blue:        #1565c0;
+  --blue-hover:  #1976d2;
+  --green:       #2e7d32;
+  --green-bright:#43a047;
+  --gold:        #e8a020;
+  --gold-light:  #f5c842;
+  --white:       #ffffff;
+  --gray-50:     #f9fafb;
+  --gray-100:    #f3f4f6;
+  --gray-200:    #e5e7eb;
+  --gray-400:    #9ca3af;
+  --gray-600:    #4b5563;
+  --gray-700:    #374151;
+  --gray-800:    #1f2937;
+  --text:        #111827;
+  --border:      #e5e7eb;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:   0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:   0 12px 48px rgba(0,0,0,.14);
+  --radius:      12px;
+  --radius-lg:   20px;
+  --serif:       'Cormorant Garamond', Georgia, serif;
+  --sans:        'Inter', system-ui, sans-serif;
+  --transition:  .25s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--text);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+.container{max-width:1240px;margin:0 auto;padding:0 1.75rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ============================================================
+   FADE UP
+   ============================================================ */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.in{opacity:1;transform:none}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.top-bar{background:var(--navy);color:rgba(255,255,255,.8);font-size:.78rem;padding:.55rem 0;letter-spacing:.01em}
+.top-bar .container{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.top-bar-links{display:flex;gap:1.5rem}
+.top-bar-links a{color:rgba(255,255,255,.75);transition:color var(--transition)}
+.top-bar-links a:hover{color:var(--gold-light)}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar{position:sticky;top:0;left:0;width:100%;z-index:900;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:box-shadow var(--transition)}
+#navbar.elevated{box-shadow:0 2px 24px rgba(10,35,66,.10)}
+.nav-wrap{max-width:1240px;margin:0 auto;padding:0 1.75rem;display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav-logo{display:flex;align-items:center;gap:.75rem}
+.nav-logo img{height:56px;width:auto;display:block}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.15}
+.nav-logo-text .t1{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--navy)}
+.nav-logo-text .t2{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:.2rem;list-style:none}
+.nl-item{position:relative}
+.nl-link{display:flex;align-items:center;gap:.3rem;padding:.5rem .85rem;border-radius:6px;font-size:.875rem;font-weight:500;color:var(--gray-800);transition:all var(--transition);white-space:nowrap;background:none;border:none}
+.nl-link:hover,.nl-link[aria-expanded="true"]{color:var(--navy);background:var(--gray-50)}
+.nl-link .chevron{width:14px;height:14px;transition:transform var(--transition);flex-shrink:0}
+.nl-link[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.nl-cta{background:var(--green);color:var(--white)!important;padding:.5rem 1.35rem!important;border-radius:50px;font-weight:600!important;font-size:.85rem!important;transition:background var(--transition),transform var(--transition)!important;margin-left:.5rem}
+.nl-cta:hover{background:var(--green-bright)!important;transform:translateY(-1px)!important}
+.nav-drop{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);min-width:220px;padding:1rem 0;z-index:910;animation:dropIn .18s ease forwards}
+.nav-drop.mega{width:680px;padding:2rem;display:none;grid-template-columns:repeat(3,1fr);gap:2rem}
+.mega-col h5{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--green)}
+.mega-link{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border-radius:8px;font-size:.85rem;color:var(--gray-600);transition:all var(--transition);margin-bottom:.2rem}
+.mega-link:hover{background:var(--gray-50);color:var(--navy);padding-left:1rem}
+.mega-link .ml-icon{font-size:1.1rem;flex-shrink:0}
+.drop-link{display:block;padding:.55rem 1.25rem;font-size:.875rem;color:var(--gray-700);transition:all var(--transition)}
+.drop-link:hover{background:var(--gray-50);color:var(--navy);padding-left:1.6rem}
+.nl-item:hover .nav-drop{display:block}
+.nl-item:hover .nav-drop.mega{display:grid}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:800;padding-top:76px}
+.mobile-nav.open{display:block}
+.mobile-nav-overlay{position:absolute;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(2px)}
+.mobile-nav-panel{position:absolute;top:0;left:0;bottom:0;width:min(320px,90vw);background:var(--white);overflow-y:auto;padding:1.5rem 0;box-shadow:var(--shadow-lg)}
+.mob-section{padding:.25rem 1.5rem}
+.mob-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:.75rem 0 .25rem}
+.mob-link{display:block;padding:.6rem 0;border-bottom:1px solid var(--gray-100);font-size:.9rem;color:var(--gray-800)}
+
+/* ============================================================
+   SPA PAGE SYSTEM
+   ============================================================ */
+.page{display:none}
+.page.active{display:block}
+
+/* ============================================================
+   HERO SLIDESHOW  (UGHE full-bleed style)
+   ============================================================ */
+.hero-slideshow{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:flex;align-items:flex-end}
+.slide.active{opacity:1;z-index:2}
+.slide.prev{opacity:0;z-index:1}
+.slide-scene{position:absolute;inset:0;width:100%;height:100%}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,18,38,.82) 0%,rgba(6,18,38,.55) 55%,rgba(6,18,38,.15) 100%)}
+.slide-content{position:relative;z-index:3;width:100%;padding:0 0 6rem;pointer-events:none}
+.slide-content .container{pointer-events:auto}
+.slide-tag{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.9);padding:.35rem 1rem;border-radius:50px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.08);margin-bottom:1.5rem}
+.slide-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2.5s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.slide-h1{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,5rem);font-weight:700;color:var(--white);line-height:1.08;margin-bottom:1.25rem;letter-spacing:-.01em;max-width:700px}
+.slide-h1 em{color:var(--gold);font-style:normal}
+.slide-p{color:rgba(255,255,255,.78);font-size:1.05rem;line-height:1.75;max-width:520px;margin-bottom:2rem;font-weight:300}
+.slide-actions{display:flex;gap:1rem;flex-wrap:wrap}
+/* Nav arrows */
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:background var(--transition),border-color var(--transition);cursor:pointer}
+.slide-arrow:hover{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.6)}
+.slide-prev{left:1.5rem}
+.slide-next{right:1.5rem}
+/* Dots */
+.slide-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:.6rem}
+.slide-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:background var(--transition),transform var(--transition)}
+.slide-dot.active{background:var(--gold);transform:scale(1.2)}
+/* Progress bar */
+.slide-progress{position:absolute;bottom:0;left:0;height:3px;background:var(--gold);z-index:10;transition:width linear}
+
+/* ============================================================
+   STATS RIBBON
+   ============================================================ */
+.stats-ribbon{background:var(--navy);padding:0}
+.stats-ribbon-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid rgba(255,255,255,.08)}
+.stat-cell{padding:2.25rem 2rem;text-align:center;border-right:1px solid rgba(255,255,255,.08);transition:background var(--transition)}
+.stat-cell:hover{background:rgba(255,255,255,.04)}
+.stat-num{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.35rem}
+.stat-lbl{font-size:.75rem;color:rgba(255,255,255,.65);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+
+/* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+.section{padding:6rem 0}
+.section-sm{padding:4rem 0}
+.section-dark{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%)}
+.section-light{background:var(--gray-50)}
+.section-white{background:var(--white)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:.85rem}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--green);border-radius:2px}
+.eyebrow-light{color:var(--gold-light)}
+.eyebrow-light::before{background:var(--gold)}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);font-weight:700;line-height:1.15;color:var(--navy);margin-bottom:1rem}
+.section-title-white{color:var(--white)}
+.section-lead{font-size:1.05rem;color:var(--gray-600);line-height:1.8;max-width:600px;font-weight:300}
+.section-lead-light{color:rgba(255,255,255,.72)}
+.section-head{margin-bottom:3.5rem}
+.section-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.link-more{font-size:.875rem;font-weight:600;color:var(--blue);white-space:nowrap;transition:color var(--transition)}
+.link-more:hover{color:var(--navy)}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-gold{background:var(--gold);color:var(--navy);padding:.85rem 2.2rem;border-radius:50px;font-weight:700;font-size:.9rem;letter-spacing:.01em;border:2px solid transparent;transition:all var(--transition);display:inline-flex;align-items:center;gap:.5rem}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,160,32,.45)}
+.btn-ghost{border:2px solid rgba(255,255,255,.45);color:var(--white);padding:.85rem 2.2rem;border-radius:50px;font-weight:600;font-size:.9rem;transition:all var(--transition);display:inline-flex;align-items:center;gap:.5rem}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+.btn-primary-solid{display:inline-flex;align-items:center;gap:.5rem;background:var(--navy);color:var(--white);padding:.8rem 2rem;border-radius:50px;font-weight:600;font-size:.875rem;transition:all var(--transition);border:none;margin-top:2rem}
+.btn-primary-solid:hover{background:var(--blue);transform:translateY(-1px)}
+
+/* ============================================================
+   SERVICES GRID
+   ============================================================ */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.srv-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--white);transition:all var(--transition);position:relative;cursor:pointer}
+.srv-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-5px);border-color:transparent}
+.srv-card-top{height:10px;background:linear-gradient(90deg,var(--navy),var(--blue))}
+.srv-card.green-top .srv-card-top{background:linear-gradient(90deg,var(--green),var(--green-bright))}
+.srv-card.gold-top .srv-card-top{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.srv-card-scene{height:180px;overflow:hidden;position:relative}
+.srv-card-body{padding:1.75rem}
+.srv-icon{width:52px;height:52px;border-radius:12px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem}
+.srv-card h3{font-size:1.15rem;font-family:var(--serif);font-weight:700;color:var(--navy);margin-bottom:.6rem}
+.srv-card p{font-size:.875rem;line-height:1.75;color:var(--gray-600);font-weight:300}
+.srv-card-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;font-size:.8rem;font-weight:600;color:var(--blue);transition:gap var(--transition),color var(--transition)}
+.srv-card-link:hover{gap:.7rem;color:var(--green)}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-image-block{position:relative}
+.about-img-frame{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:5/4;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 50%,var(--green) 100%);display:flex;align-items:center;justify-content:center}
+.about-img-frame .fi{font-size:7rem;opacity:.45}
+.about-accent{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--white);border-radius:16px;padding:1.25rem 1.5rem;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:1rem}
+.about-accent .aa-icon{font-size:2rem}
+.about-accent strong{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy)}
+.about-accent span{font-size:.78rem;color:var(--gray-600)}
+.mv-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.mv-card{border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border);background:var(--gray-50);transition:all var(--transition)}
+.mv-card:hover{border-color:var(--blue);box-shadow:var(--shadow-sm)}
+.mv-card .mv-icon{font-size:1.5rem;margin-bottom:.75rem}
+.mv-card h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:.4rem}
+.mv-card p{font-size:.82rem;line-height:1.65;font-weight:300}
+
+/* ============================================================
+   NEWS GRID
+   ============================================================ */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.news-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--white);transition:all var(--transition);cursor:pointer}
+.news-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:transparent}
+.nc-img{position:relative;height:210px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.nc-emoji{font-size:3.5rem;opacity:.7;transition:transform var(--transition)}
+.news-card:hover .nc-emoji{transform:scale(1.1)}
+.nc-cat{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--navy);padding:.3rem .85rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;z-index:1}
+.nc-body{padding:1.5rem}
+.nc-date{font-size:.75rem;color:var(--gray-400);margin-bottom:.5rem}
+.nc-title{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:.7rem}
+.nc-excerpt{font-size:.83rem;line-height:1.7;color:var(--gray-600);font-weight:300}
+.nc-read{display:inline-flex;align-items:center;gap:.35rem;margin-top:1.1rem;font-size:.78rem;font-weight:600;color:var(--blue);transition:gap var(--transition)}
+.nc-read:hover{gap:.6rem}
+
+/* ============================================================
+   VALUES
+   ============================================================ */
+.vals-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem;margin-top:3rem}
+.val-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:1.75rem 1.25rem;text-align:center;transition:all var(--transition)}
+.val-card:hover{background:rgba(255,255,255,.12);transform:translateY(-5px)}
+.val-card .vi{font-size:2rem;margin-bottom:1rem}
+.val-card h4{color:var(--white);font-size:.95rem;margin-bottom:.5rem;font-weight:600}
+.val-card p{font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.6}
+
+/* ============================================================
+   IMPACT
+   ============================================================ */
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.impact-nums{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.imp-num{background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:all var(--transition)}
+.imp-num:hover{box-shadow:var(--shadow-md);border-color:var(--blue)}
+.imp-big{font-family:var(--serif);font-size:2.8rem;font-weight:700;color:var(--navy);line-height:1}
+.imp-suffix{font-size:1.4rem;color:var(--green-bright);font-weight:700}
+.imp-lbl{font-size:.78rem;color:var(--gray-600);margin-top:.5rem;line-height:1.4}
+.impact-story blockquote{border-left:4px solid var(--green-bright);padding:1rem 1.5rem;background:var(--gray-50);border-radius:0 var(--radius) var(--radius) 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--navy);margin:2rem 0;line-height:1.5}
+
+/* ============================================================
+   PAGE HERO (inner pages)
+   ============================================================ */
+.page-hero{background:linear-gradient(125deg,var(--navy) 0%,var(--navy-light) 60%,#1a4d30 100%);padding:5rem 0 4rem;color:var(--white);position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;right:-200px;top:-200px;width:700px;height:700px;border-radius:50%;background:rgba(255,255,255,.03);pointer-events:none}
+.ph-bread{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
+.ph-bread span{color:var(--gold)}
+.ph-title{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+.ph-sub{color:rgba(255,255,255,.72);font-size:1.05rem;max-width:600px;font-weight:300;line-height:1.7}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.mvv-triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.mvv-panel{border-radius:var(--radius-lg);padding:2.5rem;color:var(--white)}
+.mvv-panel.p-mission{background:linear-gradient(135deg,var(--navy),var(--navy-light))}
+.mvv-panel.p-vision{background:linear-gradient(135deg,var(--green),#1b5e20)}
+.mvv-panel.p-values{background:linear-gradient(135deg,var(--blue),#003a7a)}
+.mvv-panel .mvv-icon{font-size:2.4rem;margin-bottom:1.25rem}
+.mvv-panel h3{font-family:var(--serif);font-size:1.6rem;font-weight:700;margin-bottom:1rem}
+.mvv-panel p{color:rgba(255,255,255,.8);line-height:1.75;font-weight:300;font-size:.95rem}
+.val-list{list-style:none;margin-top:1.25rem}
+.val-list li{display:flex;gap:.75rem;margin-bottom:.9rem;color:rgba(255,255,255,.8);font-size:.875rem;line-height:1.5}
+.val-list li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.35rem}
+.val-list li strong{color:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem}
+.team-card{text-align:center}
+.team-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 1rem;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:2.2rem;border:4px solid var(--gray-100)}
+.team-card h4{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1rem}
+.team-card p{font-size:.78rem;color:var(--gray-600);margin-top:.2rem}
+
+/* ============================================================
+   SERVICES PAGE
+   ============================================================ */
+.srv-page-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem}
+.spc{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--white);display:flex;align-items:stretch;transition:all var(--transition)}
+.spc:hover{box-shadow:var(--shadow-lg);border-color:transparent;transform:translateY(-4px)}
+.spc-accent{width:6px;flex-shrink:0;background:var(--navy)}
+.spc.green-a .spc-accent{background:var(--green)}
+.spc.gold-a .spc-accent{background:var(--gold)}
+.spc-body{padding:2rem}
+.spc-icon{width:60px;height:60px;border-radius:14px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1.25rem}
+.spc-body h3{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:.75rem}
+.spc-body p{font-size:.875rem;line-height:1.8;color:var(--gray-600);font-weight:300}
+.spc-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.tag{padding:.25rem .75rem;border-radius:50px;font-size:.7rem;font-weight:600;background:var(--gray-100);color:var(--gray-600);letter-spacing:.04em}
+
+/* ============================================================
+   NEWS / ARTICLE / CATEGORIES
+   ============================================================ */
+.cat-filters{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.cf{padding:.45rem 1.1rem;border-radius:50px;border:1.5px solid var(--gray-200);font-size:.8rem;font-weight:600;color:var(--gray-600);background:transparent;transition:all var(--transition)}
+.cf:hover,.cf.active{border-color:var(--navy);background:var(--navy);color:var(--white)}
+.news-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.article-page-hero{background:linear-gradient(125deg,var(--navy),var(--navy-light));padding:5rem 0 4rem;color:var(--white)}
+.art-cat-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,160,32,.2);border:1px solid rgba(232,160,32,.4);color:var(--gold-light);padding:.35rem 1rem;border-radius:50px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem}
+.art-hero-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.15;max-width:860px;margin-bottom:1.5rem}
+.art-meta{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;color:rgba(255,255,255,.6);font-size:.83rem}
+.art-meta strong{color:var(--gold-light)}
+.article-layout{max-width:1240px;margin:0 auto;padding:4rem 1.75rem;display:grid;grid-template-columns:1fr 340px;gap:4rem;align-items:start}
+.art-content h2{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--navy);margin:2.5rem 0 1rem}
+.art-content p{font-size:1.05rem;line-height:1.9;color:var(--gray-800);margin-bottom:1.5rem;font-weight:300}
+.art-content blockquote{border-left:4px solid var(--gold);padding:1.25rem 1.75rem;background:var(--gray-50);border-radius:0 var(--radius) var(--radius) 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--navy);margin:2.5rem 0;line-height:1.6}
+.art-back{display:inline-flex;align-items:center;gap:.5rem;background:var(--navy);color:var(--white);padding:.7rem 1.5rem;border-radius:50px;font-weight:600;font-size:.875rem;border:none;transition:all var(--transition);margin-top:2.5rem;cursor:pointer}
+.art-back:hover{background:var(--blue)}
+.art-sidebar .sb-title{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--navy);border-bottom:2px solid var(--gray-200);padding-bottom:.75rem;margin-bottom:1rem}
+.rel-card{border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all var(--transition);margin-bottom:1rem}
+.rel-card:hover{box-shadow:var(--shadow-md);border-color:var(--gray-300)}
+.rel-card-body{padding:1rem}
+.rel-cat{font-size:.7rem;font-weight:700;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+.rel-card h4{font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--navy);line-height:1.35}
+.sb-newsletter{background:var(--navy);border-radius:var(--radius-lg);padding:1.75rem;margin-top:2rem}
+.sb-newsletter h4{font-family:var(--serif);font-size:1.1rem;color:var(--white);margin-bottom:.5rem;font-weight:700}
+.sb-newsletter p{font-size:.8rem;color:rgba(255,255,255,.65);margin-bottom:1.25rem;line-height:1.6}
+.sb-newsletter input{width:100%;padding:.65rem .9rem;border:none;border-radius:8px;font-size:.85rem;font-family:inherit;margin-bottom:.75rem;outline:none}
+.sb-newsletter .btn-sub{width:100%;background:var(--gold);color:var(--navy);padding:.65rem;border-radius:8px;border:none;font-weight:700;font-size:.85rem;transition:background var(--transition)}
+.sb-newsletter .btn-sub:hover{background:var(--gold-light)}
+.cats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:3rem}
+.cat-card{border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all var(--transition);box-shadow:var(--shadow-sm);background:var(--white);border:1px solid var(--border)}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.cat-card-top{height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+.cat-card-top::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.2))}
+.cat-card-body{padding:1.25rem}
+.cat-card-body h3{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--navy)}
+.cat-card-body p{font-size:.8rem;color:var(--gray-600);margin:.25rem 0 .6rem}
+.cat-badge{display:inline-block;background:var(--gray-100);color:var(--gray-600);padding:.2rem .65rem;border-radius:50px;font-size:.72rem;font-weight:600}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.ci-card{display:flex;gap:1rem;align-items:flex-start;background:var(--gray-50);border-radius:var(--radius);padding:1.25rem;border:1px solid var(--border);margin-bottom:1rem}
+.ci-icon{width:44px;height:44px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ci-card h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:.3rem}
+.ci-card p{font-size:.875rem;color:var(--gray-600);font-weight:300}
+.cf-wrap{background:var(--gray-50);border-radius:var(--radius-lg);padding:2.5rem;border:1px solid var(--border)}
+.cf-wrap h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:1.75rem;color:var(--navy)}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:.4rem}
+.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;background:var(--white);color:var(--text);outline:none;transition:border-color var(--transition),box-shadow var(--transition)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,192,.12)}
+.fg textarea{resize:vertical;min-height:120px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-send{width:100%;background:var(--navy);color:var(--white);padding:1rem;border:none;border-radius:10px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:background var(--transition),transform var(--transition)}
+.btn-send:hover{background:var(--blue);transform:translateY(-1px)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--navy);color:rgba(255,255,255,.7);padding:4.5rem 0 0}
+.footer-grid{max-width:1240px;margin:0 auto;padding:0 1.75rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;padding-bottom:3rem}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.footer-logo img{height:50px;filter:brightness(0) invert(1);opacity:.85}
+.footer-logo-text .ft1{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--white);line-height:1.2}
+.footer-logo-text .ft2{font-size:.62rem;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase}
+.footer-brand p{font-size:.85rem;line-height:1.75;max-width:270px;color:rgba(255,255,255,.6)}
+.footer-tagline{font-family:var(--serif);font-style:italic;color:var(--gold-light);font-size:.9rem;margin-top:.75rem}
+.socials{display:flex;gap:.75rem;margin-top:1.5rem}
+.social-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:rgba(255,255,255,.7);transition:all var(--transition);cursor:pointer}
+.social-btn:hover{background:var(--green);border-color:var(--green);color:var(--white)}
+.footer-col h5{color:var(--white);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.7rem}
+.footer-col ul a{font-size:.85rem;color:rgba(255,255,255,.6);transition:color var(--transition);cursor:pointer}
+.footer-col ul a:hover{color:var(--gold-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:1.5rem 1.75rem;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.8rem;color:rgba(255,255,255,.45)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  .srv-grid{grid-template-columns:1fr 1fr}
+  .vals-grid{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .mvv-triptych{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .about-split,.impact-grid,.contact-grid,.article-layout{grid-template-columns:1fr;gap:2.5rem}
+  .about-accent{right:0;bottom:-10px}
+  .srv-grid,.news-grid,.srv-page-grid,.news-page-grid{grid-template-columns:1fr}
+  .vals-grid{grid-template-columns:1fr 1fr}
+  .mv-cards{grid-template-columns:1fr}
+  .stats-ribbon-inner{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .section{padding:4rem 0}
+  .slide-arrow{display:none}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .vals-grid,.cats-grid{grid-template-columns:1fr}
+  .impact-nums{grid-template-columns:1fr}
+  .slide-h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP BAR
+     ============================================================ -->
+<div class="top-bar">
+  <div class="container">
+    <span>📍 Kacyiru – Gasabo, Kigali, Rwanda &nbsp;|&nbsp; Est. December 2025</span>
+    <div class="top-bar-links">
+      <a onclick="nav('contact')">Careers</a>
+      <a onclick="nav('contact')">Get Involved</a>
+      <a onclick="nav('news')">Press</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar">
+  <div class="nav-wrap">
+    <a class="nav-logo" onclick="nav('home')" style="cursor:pointer">
+      <img src="logo_impactfull_solution.png" alt="Impactful Solutions Rwanda" onerror="this.style.display='none'"/>
+      <div class="nav-logo-text">
+        <span class="t1">Impactful Solutions Rwanda</span>
+        <span class="t2">CBC — Social Business</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li class="nl-item">
+        <button class="nl-link" onclick="nav('about')">
+          About Us
+          <svg class="chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-drop mega">
+          <div class="mega-col">
+            <h5>Organisation</h5>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">🏢</span>Our Story</a>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">👥</span>Leadership Team</a>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">📋</span>Governance</a>
+          </div>
+          <div class="mega-col">
+            <h5>Our Purpose</h5>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">🎯</span>Mission Statement</a>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">🔭</span>Vision Statement</a>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">⭐</span>Core Values</a>
+          </div>
+          <div class="mega-col">
+            <h5>Partners</h5>
+            <a class="mega-link" onclick="nav('about')"><span class="ml-icon">🌍</span>SOS Children's Villages</a>
+            <a class="mega-link" onclick="nav('contact')"><span class="ml-icon">🤝</span>Become a Partner</a>
+          </div>
+        </div>
+      </li>
+      <li class="nl-item">
+        <button class="nl-link" onclick="nav('services')">
+          Services
+          <svg class="chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-drop mega">
+          <div class="mega-col">
+            <h5>Education</h5>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🏫</span>Schools</a>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🎓</span>Training Center</a>
+          </div>
+          <div class="mega-col">
+            <h5>Enterprise</h5>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🏨</span>Guest House</a>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🍞</span>Bakery</a>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🎉</span>Events Management</a>
+          </div>
+          <div class="mega-col">
+            <h5>Agriculture</h5>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🌾</span>Farms</a>
+            <a class="mega-link" onclick="nav('services')"><span class="ml-icon">🌱</span>Agri Training</a>
+          </div>
+        </div>
+      </li>
+      <li class="nl-item">
+        <button class="nl-link">
+          Programs
+          <svg class="chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a class="drop-link" onclick="nav('services')">Community Empowerment</a>
+          <a class="drop-link" onclick="nav('services')">Youth Skills Training</a>
+          <a class="drop-link" onclick="nav('services')">Agricultural Development</a>
+          <a class="drop-link" onclick="nav('services')">Entrepreneurship Support</a>
+          <a class="drop-link" onclick="nav('services')">Child Welfare Programs</a>
+        </div>
+      </li>
+      <li class="nl-item">
+        <button class="nl-link" onclick="nav('news')">
+          News &amp; Stories
+          <svg class="chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a class="drop-link" onclick="nav('news')">Latest News</a>
+          <a class="drop-link" onclick="nav('categories')">Browse Categories</a>
+          <a class="drop-link" onclick="nav('news')">Impact Reports</a>
+          <a class="drop-link" onclick="nav('news')">Press Releases</a>
+        </div>
+      </li>
+      <li class="nl-item">
+        <button class="nl-link">
+          Our Impact
+          <svg class="chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a class="drop-link" onclick="nav('home')">Impact Numbers</a>
+          <a class="drop-link" onclick="nav('news')">Stories of Change</a>
+          <a class="drop-link" onclick="nav('news')">Annual Reports</a>
+        </div>
+      </li>
+      <li class="nl-item"><button class="nl-link" onclick="nav('contact')">Contact</button></li>
+      <li class="nl-item"><button class="nl-link nl-cta" onclick="nav('contact')">Get Involved</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-overlay" onclick="toggleMobile()"></div>
+  <div class="mobile-nav-panel">
+    <div class="mob-section">
+      <div class="mob-label">Main Menu</div>
+      <a class="mob-link" onclick="nav('home');toggleMobile()">🏠 Home</a>
+      <a class="mob-link" onclick="nav('about');toggleMobile()">🏢 About Us</a>
+      <a class="mob-link" onclick="nav('services');toggleMobile()">🛠 Services</a>
+      <a class="mob-link" onclick="nav('news');toggleMobile()">📰 News &amp; Stories</a>
+      <a class="mob-link" onclick="nav('categories');toggleMobile()">📂 Categories</a>
+      <a class="mob-link" onclick="nav('contact');toggleMobile()">✉️ Contact</a>
+    </div>
+    <div class="mob-section" style="margin-top:1.5rem">
+      <button class="nl-cta" style="width:100%;padding:.75rem;border-radius:50px;background:var(--green);color:white;font-weight:700;border:none;font-size:.9rem" onclick="nav('contact');toggleMobile()">Get Involved →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: HOME
+     ============================================================ -->
+<div id="pg-home" class="page active">
+
+  <!-- ===== HERO SLIDESHOW ===== -->
+  <div class="hero-slideshow" id="heroSlider">
+
+    <!-- SLIDE 1: Education / Children Learning -->
+    <div class="slide active" id="slide-0">
+      <svg class="slide-scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3a6b"/><stop offset="100%" stop-color="#0d2240"/></linearGradient>
+          <linearGradient id="ground1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b5e20"/><stop offset="100%" stop-color="#0d3512"/></linearGradient>
+          <radialGradient id="sun1" cx="80%" cy="20%" r="30%"><stop offset="0%" stop-color="#f5c842" stop-opacity=".35"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <!-- Sky -->
+        <rect width="1440" height="900" fill="url(#sky1)"/>
+        <rect width="1440" height="900" fill="url(#sun1)"/>
+        <!-- Rolling hills -->
+        <ellipse cx="400" cy="780" rx="700" ry="220" fill="#1b5e20" opacity=".7"/>
+        <ellipse cx="1100" cy="800" rx="600" ry="200" fill="#2e7d32" opacity=".6"/>
+        <!-- School building -->
+        <rect x="540" y="430" width="360" height="260" rx="8" fill="#0a2342"/>
+        <rect x="540" y="430" width="360" height="260" rx="8" fill="none" stroke="#1565c0" stroke-width="2"/>
+        <!-- Roof -->
+        <polygon points="520,430 900,430 780,330 660,330" fill="#133060"/>
+        <polygon points="520,430 900,430 780,330 660,330" fill="none" stroke="#1976d2" stroke-width="1.5"/>
+        <!-- Flag -->
+        <line x1="720" y1="260" x2="720" y2="335" stroke="#9ca3af" stroke-width="3"/>
+        <rect x="720" y="262" width="44" height="28" rx="2" fill="#15803d"/>
+        <!-- Door -->
+        <rect x="690" y="580" width="60" height="110" rx="4" fill="#1565c0"/>
+        <circle cx="740" cy="638" r="4" fill="#e8a020"/>
+        <!-- Windows -->
+        <rect x="565" y="475" width="80" height="60" rx="4" fill="#1976d2" opacity=".6"/>
+        <line x1="605" y1="475" x2="605" y2="535" stroke="#fff" stroke-width="1.5" opacity=".4"/>
+        <line x1="565" y1="505" x2="645" y2="505" stroke="#fff" stroke-width="1.5" opacity=".4"/>
+        <rect x="795" y="475" width="80" height="60" rx="4" fill="#1976d2" opacity=".6"/>
+        <line x1="835" y1="475" x2="835" y2="535" stroke="#fff" stroke-width="1.5" opacity=".4"/>
+        <line x1="795" y1="505" x2="875" y2="505" stroke="#fff" stroke-width="1.5" opacity=".4"/>
+        <!-- Children silhouettes -->
+        <g opacity=".9">
+          <!-- Child 1 -->
+          <circle cx="430" cy="620" r="18" fill="#e8a020"/>
+          <rect x="420" y="640" width="20" height="50" rx="6" fill="#1565c0"/>
+          <line x1="420" y1="655" x2="400" y2="675" stroke="#1565c0" stroke-width="6" stroke-linecap="round"/>
+          <line x1="440" y1="655" x2="460" y2="672" stroke="#1565c0" stroke-width="6" stroke-linecap="round"/>
+          <!-- Child 2 -->
+          <circle cx="490" cy="610" r="16" fill="#f5c842"/>
+          <rect x="481" y="628" width="18" height="46" rx="6" fill="#2e7d32"/>
+          <line x1="481" y1="642" x2="464" y2="660" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+          <line x1="499" y1="642" x2="516" y2="658" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+          <!-- Child 3 running -->
+          <circle cx="960" cy="605" r="18" fill="#e8a020"/>
+          <rect x="950" y="625" width="20" height="48" rx="6" fill="#133060"/>
+          <line x1="950" y1="638" x2="928" y2="650" stroke="#133060" stroke-width="6" stroke-linecap="round"/>
+          <line x1="970" y1="638" x2="992" y2="645" stroke="#133060" stroke-width="6" stroke-linecap="round"/>
+          <!-- Backpack -->
+          <rect x="966" y="628" width="14" height="20" rx="3" fill="#1565c0"/>
+        </g>
+        <!-- Trees -->
+        <g>
+          <rect x="178" y="600" width="16" height="90" rx="4" fill="#5d4037"/>
+          <ellipse cx="186" cy="580" rx="50" ry="60" fill="#2e7d32"/>
+          <ellipse cx="186" cy="570" rx="36" ry="42" fill="#43a047"/>
+          <rect x="1240" y="590" width="14" height="85" rx="4" fill="#5d4037"/>
+          <ellipse cx="1247" cy="568" rx="44" ry="55" fill="#2e7d32"/>
+          <ellipse cx="1247" cy="558" rx="32" ry="38" fill="#43a047"/>
+        </g>
+        <!-- Stars -->
+        <circle cx="200" cy="80" r="1.5" fill="white" opacity=".6"/>
+        <circle cx="380" cy="55" r="1" fill="white" opacity=".5"/>
+        <circle cx="550" cy="100" r="1.5" fill="white" opacity=".4"/>
+        <circle cx="800" cy="60" r="2" fill="white" opacity=".5"/>
+        <circle cx="1050" cy="90" r="1.5" fill="white" opacity=".6"/>
+        <circle cx="1280" cy="70" r="1" fill="white" opacity=".4"/>
+        <!-- Light rays from school -->
+        <line x1="720" y1="380" x2="600" y2="120" stroke="#f5c842" stroke-width=".5" opacity=".15"/>
+        <line x1="720" y1="380" x2="840" y2="110" stroke="#f5c842" stroke-width=".5" opacity=".15"/>
+      </svg>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="container">
+          <div class="slide-tag"><span class="dot"></span>Education for Empowerment</div>
+          <h1 class="slide-h1">Where <em>Children Thrive</em> and Communities Rise</h1>
+          <p class="slide-p">Quality education and vocational training transforming lives across Kigali. Impactful Solutions Rwanda — built for Rwanda's future.</p>
+          <div class="slide-actions">
+            <button class="btn-gold" onclick="nav('about')">Discover Our Mission</button>
+            <button class="btn-ghost" onclick="nav('services')">Explore Services →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Agriculture / Farms -->
+    <div class="slide" id="slide-1">
+      <svg class="slide-scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d2240"/><stop offset="60%" stop-color="#1a4d30"/><stop offset="100%" stop-color="#0d3512"/></linearGradient>
+          <radialGradient id="sun2" cx="75%" cy="15%" r="25%"><stop offset="0%" stop-color="#f5c842" stop-opacity=".5"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky2)"/>
+        <rect width="1440" height="900" fill="url(#sun2)"/>
+        <!-- Sun disc -->
+        <circle cx="1100" cy="130" r="65" fill="#e8a020" opacity=".25"/>
+        <circle cx="1100" cy="130" r="40" fill="#f5c842" opacity=".35"/>
+        <!-- Rolling farmland -->
+        <path d="M0 600 Q360 540 720 580 Q1080 620 1440 560 L1440 900 L0 900Z" fill="#1b5e20"/>
+        <path d="M0 640 Q300 590 600 620 Q900 650 1200 610 Q1320 595 1440 620 L1440 900 L0 900Z" fill="#2e7d32"/>
+        <path d="M0 700 Q400 680 800 700 Q1100 720 1440 690 L1440 900 L0 900Z" fill="#388e3c"/>
+        <!-- Crop rows -->
+        <g opacity=".7">
+          <line x1="150" y1="680" x2="750" y2="660" stroke="#43a047" stroke-width="3"/>
+          <line x1="150" y1="710" x2="750" y2="690" stroke="#43a047" stroke-width="3"/>
+          <line x1="150" y1="740" x2="750" y2="720" stroke="#43a047" stroke-width="3"/>
+          <!-- Corn stalks -->
+          <g transform="translate(200,650)">
+            <line x1="0" y1="0" x2="0" y2="-70" stroke="#388e3c" stroke-width="4"/>
+            <ellipse cx="0" cy="-70" rx="8" ry="18" fill="#43a047"/>
+            <ellipse cx="0" cy="-50" rx="14" ry="6" fill="#66bb6a" transform="rotate(-30)"/>
+          </g>
+          <g transform="translate(260,660)">
+            <line x1="0" y1="0" x2="0" y2="-65" stroke="#388e3c" stroke-width="4"/>
+            <ellipse cx="0" cy="-65" rx="8" ry="17" fill="#43a047"/>
+            <ellipse cx="0" cy="-45" rx="14" ry="6" fill="#66bb6a" transform="rotate(25)"/>
+          </g>
+          <g transform="translate(320,655)">
+            <line x1="0" y1="0" x2="0" y2="-72" stroke="#388e3c" stroke-width="4"/>
+            <ellipse cx="0" cy="-72" rx="9" ry="19" fill="#43a047"/>
+            <ellipse cx="0" cy="-52" rx="14" ry="6" fill="#66bb6a" transform="rotate(-20)"/>
+          </g>
+          <g transform="translate(380,648)">
+            <line x1="0" y1="0" x2="0" y2="-68" stroke="#388e3c" stroke-width="4"/>
+            <ellipse cx="0" cy="-68" rx="8" ry="18" fill="#43a047"/>
+          </g>
+          <g transform="translate(440,658)">
+            <line x1="0" y1="0" x2="0" y2="-75" stroke="#388e3c" stroke-width="4"/>
+            <ellipse cx="0" cy="-75" rx="9" ry="20" fill="#43a047"/>
+            <ellipse cx="0" cy="-55" rx="15" ry="6" fill="#66bb6a" transform="rotate(30)"/>
+          </g>
+        </g>
+        <!-- Farmer figure -->
+        <g transform="translate(800,560)">
+          <circle cx="0" cy="-90" r="20" fill="#e8a020"/>
+          <!-- Hat -->
+          <ellipse cx="0" cy="-108" rx="28" ry="7" fill="#5d4037"/>
+          <rect x="-12" y="-116" width="24" height="14" rx="4" fill="#6d4c41"/>
+          <!-- Body -->
+          <rect x="-14" y="-70" width="28" height="55" rx="7" fill="#1565c0"/>
+          <!-- Arms -->
+          <line x1="-14" y1="-58" x2="-45" y2="-30" stroke="#1565c0" stroke-width="10" stroke-linecap="round"/>
+          <!-- Tool/hoe -->
+          <line x1="-45" y1="-30" x2="-55" y2="20" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/>
+          <rect x="-65" y="15" width="22" height="8" rx="2" fill="#8d6e63" transform="rotate(-30,-54,19)"/>
+          <!-- Legs -->
+          <line x1="-5" y1="-15" x2="-10" y2="30" stroke="#133060" stroke-width="10" stroke-linecap="round"/>
+          <line x1="5" y1="-15" x2="10" y2="30" stroke="#133060" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <!-- Second farmer -->
+        <g transform="translate(900,570)">
+          <circle cx="0" cy="-82" r="17" fill="#f5c842"/>
+          <ellipse cx="0" cy="-97" rx="22" ry="6" fill="#4e342e"/>
+          <rect x="-11" y="-104" width="22" height="12" rx="3" fill="#5d4037"/>
+          <rect x="-12" y="-65" width="24" height="50" rx="6" fill="#2e7d32"/>
+          <line x1="12" y1="-52" x2="38" y2="-28" stroke="#2e7d32" stroke-width="9" stroke-linecap="round"/>
+          <line x1="38" y1="-28" x2="42" y2="18" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+          <line x1="-4" y1="-15" x2="-8" y2="26" stroke="#0d2240" stroke-width="9" stroke-linecap="round"/>
+          <line x1="4" y1="-15" x2="8" y2="26" stroke="#0d2240" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <!-- Barn/shed -->
+        <rect x="1050" y="480" width="220" height="170" rx="4" fill="#4e342e"/>
+        <polygon points="1030,480 1290,480 1230,400 1090,400" fill="#3e2723"/>
+        <rect x="1120" y="550" width="50" height="100" rx="3" fill="#6d4c41"/>
+        <rect x="1060" y="510" width="50" height="40" rx="3" fill="#795548" opacity=".8"/>
+        <rect x="1200" y="510" width="50" height="40" rx="3" fill="#795548" opacity=".8"/>
+        <!-- Mountains background -->
+        <polygon points="0,400 180,200 360,380" fill="#0a2342" opacity=".5"/>
+        <polygon points="120,400 350,180 550,360" fill="#133060" opacity=".4"/>
+        <polygon points="1100,380 1280,150 1440,340" fill="#0a2342" opacity=".5"/>
+        <!-- Moon/stars -->
+        <circle cx="300" cy="100" r="3" fill="white" opacity=".7"/>
+        <circle cx="500" cy="70" r="2" fill="white" opacity=".5"/>
+        <circle cx="700" cy="90" r="2.5" fill="white" opacity=".6"/>
+        <circle cx="950" cy="55" r="2" fill="white" opacity=".5"/>
+      </svg>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="container">
+          <div class="slide-tag"><span class="dot"></span>Sustainable Agriculture</div>
+          <h1 class="slide-h1">Feeding Families, <em>Growing Futures</em></h1>
+          <p class="slide-p">Our farms create food security and livelihoods for 50+ families in Kigali — where sustainable agriculture meets social impact.</p>
+          <div class="slide-actions">
+            <button class="btn-gold" onclick="nav('services')">Our Farm Program</button>
+            <button class="btn-ghost" onclick="nav('news')">Read Stories →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Community / Enterprise -->
+    <div class="slide" id="slide-2">
+      <svg class="slide-scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2342"/><stop offset="100%" stop-color="#1a3a6b"/></linearGradient>
+          <radialGradient id="glow3" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#e8a020" stop-opacity=".12"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky3)"/>
+        <rect width="1440" height="900" fill="url(#glow3)"/>
+        <!-- City skyline silhouette -->
+        <rect x="0" y="620" width="1440" height="280" fill="#07162a"/>
+        <rect x="60" y="500" width="80" height="150" rx="4" fill="#0d2240"/>
+        <rect x="60" y="500" width="80" height="150" rx="4" fill="none" stroke="#1565c0" stroke-width="1" opacity=".4"/>
+        <rect x="80" y="475" width="40" height="30" rx="2" fill="#133060"/>
+        <rect x="180" y="460" width="120" height="190" rx="4" fill="#0a1e3a"/>
+        <rect x="200" y="440" width="80" height="25" rx="2" fill="#0d2240"/>
+        <!-- Windows lit up -->
+        <g fill="#f5c842" opacity=".5">
+          <rect x="195" y="475" width="16" height="12" rx="2"/>
+          <rect x="220" y="475" width="16" height="12" rx="2"/>
+          <rect x="245" y="475" width="16" height="12" rx="2"/>
+          <rect x="270" y="475" width="16" height="12" rx="2"/>
+          <rect x="195" y="498" width="16" height="12" rx="2"/>
+          <rect x="245" y="498" width="16" height="12" rx="2"/>
+          <rect x="195" y="521" width="16" height="12" rx="2"/>
+          <rect x="220" y="521" width="16" height="12" rx="2"/>
+          <rect x="270" y="521" width="16" height="12" rx="2"/>
+        </g>
+        <rect x="340" y="520" width="90" height="140" rx="4" fill="#0d2240"/>
+        <rect x="480" y="430" width="110" height="230" rx="4" fill="#0a1e3a"/>
+        <rect x="500" y="410" width="70" height="25" rx="2" fill="#133060"/>
+        <g fill="#f5c842" opacity=".45">
+          <rect x="498" y="445" width="18" height="14" rx="2"/>
+          <rect x="528" y="445" width="18" height="14" rx="2"/>
+          <rect x="558" y="445" width="18" height="14" rx="2"/>
+          <rect x="498" y="470" width="18" height="14" rx="2"/>
+          <rect x="558" y="470" width="18" height="14" rx="2"/>
+          <rect x="498" y="495" width="18" height="14" rx="2"/>
+          <rect x="528" y="495" width="18" height="14" rx="2"/>
+          <rect x="528" y="520" width="18" height="14" rx="2"/>
+          <rect x="558" y="520" width="18" height="14" rx="2"/>
+        </g>
+        <rect x="630" y="480" width="95" height="180" rx="4" fill="#0d2240"/>
+        <rect x="780" y="400" width="130" height="260" rx="4" fill="#0a1e3a"/>
+        <g fill="#1976d2" opacity=".5">
+          <rect x="798" y="418" width="20" height="15" rx="2"/>
+          <rect x="832" y="418" width="20" height="15" rx="2"/>
+          <rect x="866" y="418" width="20" height="15" rx="2"/>
+          <rect x="798" y="446" width="20" height="15" rx="2"/>
+          <rect x="866" y="446" width="20" height="15" rx="2"/>
+          <rect x="798" y="474" width="20" height="15" rx="2"/>
+          <rect x="832" y="474" width="20" height="15" rx="2"/>
+          <rect x="866" y="474" width="20" height="15" rx="2"/>
+        </g>
+        <rect x="960" y="510" width="100" height="150" rx="4" fill="#0d2240"/>
+        <rect x="1110" y="455" width="115" height="205" rx="4" fill="#0a1e3a"/>
+        <g fill="#f5c842" opacity=".4">
+          <rect x="1128" y="470" width="18" height="13" rx="2"/>
+          <rect x="1156" y="470" width="18" height="13" rx="2"/>
+          <rect x="1184" y="470" width="18" height="13" rx="2"/>
+          <rect x="1128" y="494" width="18" height="13" rx="2"/>
+          <rect x="1184" y="494" width="18" height="13" rx="2"/>
+          <rect x="1156" y="518" width="18" height="13" rx="2"/>
+        </g>
+        <rect x="1280" y="540" width="90" height="120" rx="4" fill="#0d2240"/>
+        <!-- Community people -->
+        <g>
+          <!-- Person 1 -->
+          <circle cx="350" cy="610" r="16" fill="#e8a020"/>
+          <rect x="340" y="628" width="20" height="44" rx="6" fill="#1565c0"/>
+          <!-- Person 2 -->
+          <circle cx="400" cy="605" r="14" fill="#f5c842"/>
+          <rect x="391" y="621" width="18" height="40" rx="5" fill="#2e7d32"/>
+          <!-- Person 3 -->
+          <circle cx="445" cy="612" r="15" fill="#e8a020" opacity=".9"/>
+          <rect x="436" y="629" width="18" height="42" rx="5" fill="#133060"/>
+          <!-- Holding hands / connecting -->
+          <line x1="358" y1="644" x2="391" y2="638" stroke="#f5c842" stroke-width="4" stroke-linecap="round"/>
+          <line x1="409" y1="638" x2="436" y2="645" stroke="#f5c842" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- Stars/sky details -->
+        <circle cx="120" cy="60" r="2" fill="white" opacity=".7"/>
+        <circle cx="280" cy="40" r="1.5" fill="white" opacity=".5"/>
+        <circle cx="450" cy="80" r="1" fill="white" opacity=".6"/>
+        <circle cx="680" cy="50" r="2.5" fill="white" opacity=".4"/>
+        <circle cx="900" cy="35" r="1.5" fill="white" opacity=".5"/>
+        <circle cx="1150" cy="65" r="2" fill="white" opacity=".6"/>
+        <circle cx="1380" cy="45" r="1.5" fill="white" opacity=".4"/>
+        <!-- Moon -->
+        <circle cx="1350" cy="100" r="35" fill="#f5c842" opacity=".2"/>
+        <circle cx="1350" cy="100" r="28" fill="#f5c842" opacity=".15"/>
+        <circle cx="1364" cy="92" r="28" fill="#0a2342"/>
+        <!-- Road -->
+        <path d="M600 900 Q720 800 720 640" stroke="#1e3a5f" stroke-width="40" fill="none"/>
+        <path d="M600 900 Q720 800 720 640" stroke="#263a52" stroke-width="2" fill="none" stroke-dasharray="20 15" opacity=".5"/>
+      </svg>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="container">
+          <div class="slide-tag"><span class="dot"></span>Community Enterprise</div>
+          <h1 class="slide-h1">Building <em>Kigali's</em> Social Enterprise Ecosystem</h1>
+          <p class="slide-p">From bakeries to guest houses, our social enterprises generate revenue that funds child welfare, education, and community empowerment programs.</p>
+          <div class="slide-actions">
+            <button class="btn-gold" onclick="nav('services')">Our Enterprises</button>
+            <button class="btn-ghost" onclick="nav('contact')">Partner With Us →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Training / Youth Skills -->
+    <div class="slide" id="slide-3">
+      <svg class="slide-scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#133060"/><stop offset="100%" stop-color="#0a2342"/></linearGradient>
+          <radialGradient id="lamp4" cx="50%" cy="40%" r="35%"><stop offset="0%" stop-color="#f5c842" stop-opacity=".2"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky4)"/>
+        <rect width="1440" height="900" fill="url(#lamp4)"/>
+        <!-- Large training room / amphitheatre -->
+        <ellipse cx="720" cy="900" rx="900" ry="320" fill="#0a1e3a"/>
+        <ellipse cx="720" cy="900" rx="700" ry="260" fill="#0d2240"/>
+        <!-- Stage platform -->
+        <ellipse cx="720" cy="760" rx="250" ry="60" fill="#133060"/>
+        <ellipse cx="720" cy="760" rx="250" ry="60" fill="none" stroke="#1565c0" stroke-width="2" opacity=".5"/>
+        <!-- Presenter -->
+        <circle cx="720" cy="690" r="22" fill="#e8a020"/>
+        <rect x="707" y="714" width="26" height="56" rx="7" fill="#1565c0"/>
+        <line x1="707" y1="726" x2="675" y2="710" stroke="#1565c0" stroke-width="9" stroke-linecap="round"/>
+        <line x1="733" y1="726" x2="765" y2="710" stroke="#1565c0" stroke-width="9" stroke-linecap="round"/>
+        <!-- Whiteboard/screen -->
+        <rect x="610" y="580" width="220" height="130" rx="6" fill="#1976d2" opacity=".8"/>
+        <rect x="610" y="580" width="220" height="130" rx="6" fill="none" stroke="#42a5f5" stroke-width="2"/>
+        <!-- Screen content lines -->
+        <line x1="630" y1="605" x2="810" y2="605" stroke="white" stroke-width="2" opacity=".5"/>
+        <line x1="630" y1="625" x2="760" y2="625" stroke="white" stroke-width="2" opacity=".4"/>
+        <line x1="630" y1="645" x2="790" y2="645" stroke="white" stroke-width="2" opacity=".3"/>
+        <circle cx="645" cy="668" r="10" fill="#f5c842" opacity=".6"/>
+        <circle cx="672" cy="668" r="10" fill="#43a047" opacity=".6"/>
+        <!-- Seated audience rows -->
+        <g opacity=".85">
+          <!-- Row 1 -->
+          <circle cx="500" cy="800" r="14" fill="#f5c842"/>
+          <circle cx="560" cy="800" r="14" fill="#e8a020"/>
+          <circle cx="620" cy="800" r="13" fill="#f5c842" opacity=".9"/>
+          <circle cx="820" cy="800" r="14" fill="#f5c842"/>
+          <circle cx="880" cy="800" r="13" fill="#e8a020"/>
+          <circle cx="940" cy="800" r="14" fill="#f5c842" opacity=".9"/>
+          <!-- Row 2 -->
+          <circle cx="440" cy="848" r="12" fill="#f5c842" opacity=".7"/>
+          <circle cx="500" cy="848" r="13" fill="#e8a020" opacity=".7"/>
+          <circle cx="560" cy="848" r="12" fill="#f5c842" opacity=".6"/>
+          <circle cx="880" cy="848" r="13" fill="#e8a020" opacity=".7"/>
+          <circle cx="940" cy="848" r="12" fill="#f5c842" opacity=".7"/>
+          <circle cx="1000" cy="848" r="13" fill="#e8a020" opacity=".6"/>
+        </g>
+        <!-- Floating skill icons -->
+        <g opacity=".5">
+          <circle cx="200" cy="300" r="35" fill="#133060" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="188" y="308" font-size="24" fill="#e8a020">💻</text>
+          <circle cx="320" cy="200" r="30" fill="#133060" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="309" y="208" font-size="20" fill="#43a047">🌱</text>
+          <circle cx="1150" cy="280" r="32" fill="#133060" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="1138" y="288" font-size="22" fill="#f5c842">🍞</text>
+          <circle cx="1280" cy="190" r="28" fill="#133060" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="1269" y="198" font-size="20" fill="#e8a020">🎓</text>
+        </g>
+        <!-- Stars -->
+        <circle cx="100" cy="80" r="1.5" fill="white" opacity=".6"/>
+        <circle cx="350" cy="50" r="2" fill="white" opacity=".5"/>
+        <circle cx="720" cy="30" r="1.5" fill="white" opacity=".7"/>
+        <circle cx="1100" cy="60" r="1.5" fill="white" opacity=".5"/>
+        <circle cx="1400" cy="85" r="2" fill="white" opacity=".4"/>
+        <!-- Connecting lines / network -->
+        <line x1="200" y1="300" x2="320" y2="200" stroke="#1565c0" stroke-width="1" opacity=".2" stroke-dasharray="6 4"/>
+        <line x1="1150" y1="280" x2="1280" y2="190" stroke="#1565c0" stroke-width="1" opacity=".2" stroke-dasharray="6 4"/>
+      </svg>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="container">
+          <div class="slide-tag"><span class="dot"></span>Vocational Training</div>
+          <h1 class="slide-h1">Skilling <em>200+ Youth</em> for Rwanda's Economy</h1>
+          <p class="slide-p">Our Training Center equips young Rwandans with hospitality, agriculture, digital literacy, and entrepreneurship skills for real-world careers.</p>
+          <div class="slide-actions">
+            <button class="btn-gold" onclick="nav('services')">Training Programs</button>
+            <button class="btn-ghost" onclick="nav('news')">Graduate Stories →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation arrows -->
+    <button class="slide-arrow slide-prev" onclick="moveSlide(-1)" aria-label="Previous">&#8592;</button>
+    <button class="slide-arrow slide-next" onclick="moveSlide(1)" aria-label="Next">&#8594;</button>
+
+    <!-- Dots -->
+    <div class="slide-dots" id="slideDots">
+      <button class="slide-dot active" onclick="goToSlide(0)"></button>
+      <button class="slide-dot" onclick="goToSlide(1)"></button>
+      <button class="slide-dot" onclick="goToSlide(2)"></button>
+      <button class="slide-dot" onclick="goToSlide(3)"></button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="slide-progress" id="slideProgress"></div>
+  </div>
+  <!-- /HERO SLIDESHOW -->
+
+  <!-- STATS RIBBON -->
+  <div class="stats-ribbon">
+    <div class="stats-ribbon-inner">
+      <div class="stat-cell fade-up"><div class="stat-num">6+</div><div class="stat-lbl">Business Units</div></div>
+      <div class="stat-cell fade-up"><div class="stat-num">500+</div><div class="stat-lbl">Families Supported</div></div>
+      <div class="stat-cell fade-up"><div class="stat-num">200+</div><div class="stat-lbl">Youth Trained</div></div>
+      <div class="stat-cell fade-up"><div class="stat-num">100%</div><div class="stat-lbl">Social Impact Focus</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT TEASER -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-image-block fade-up">
+          <div class="about-img-frame">
+            <!-- AI-illustrated community SVG -->
+            <svg viewBox="0 0 480 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <defs>
+                <linearGradient id="bg_ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2342"/><stop offset="50%" stop-color="#1565c0"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient>
+              </defs>
+              <rect width="480" height="380" fill="url(#bg_ab)"/>
+              <!-- Kigali hills -->
+              <ellipse cx="120" cy="320" rx="200" ry="120" fill="#1b5e20" opacity=".5"/>
+              <ellipse cx="360" cy="340" rx="180" ry="100" fill="#2e7d32" opacity=".4"/>
+              <!-- Building -->
+              <rect x="180" y="160" width="120" height="130" rx="4" fill="#0d2240"/>
+              <polygon points="165,160 315,160 280,110 200,110" fill="#133060"/>
+              <rect x="222" y="220" width="36" height="70" rx="3" fill="#1565c0"/>
+              <!-- Sun -->
+              <circle cx="400" cy="70" r="36" fill="#e8a020" opacity=".5"/>
+              <circle cx="400" cy="70" r="22" fill="#f5c842" opacity=".4"/>
+              <!-- People group -->
+              <circle cx="180" cy="278" r="16" fill="#e8a020"/>
+              <rect x="171" y="295" width="18" height="42" rx="5" fill="#1565c0"/>
+              <circle cx="220" cy="272" r="14" fill="#f5c842"/>
+              <rect x="212" y="287" width="16" height="38" rx="5" fill="#2e7d32"/>
+              <circle cx="255" cy="280" r="15" fill="#e8a020" opacity=".9"/>
+              <rect x="247" y="296" width="16" height="40" rx="5" fill="#133060"/>
+              <circle cx="295" cy="270" r="13" fill="#f5c842" opacity=".9"/>
+              <rect x="288" y="284" width="14" height="36" rx="4" fill="#2e7d32"/>
+              <!-- Tree -->
+              <rect x="80" y="240" width="10" height="60" rx="3" fill="#5d4037"/>
+              <ellipse cx="85" cy="222" rx="32" ry="38" fill="#2e7d32"/>
+              <ellipse cx="85" cy="212" rx="22" ry="26" fill="#43a047"/>
+              <!-- Stars -->
+              <circle cx="60" cy="50" r="2" fill="white" opacity=".6"/>
+              <circle cx="200" cy="30" r="1.5" fill="white" opacity=".5"/>
+              <circle cx="350" cy="40" r="1.5" fill="white" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="about-accent">
+            <div class="aa-icon">🏢</div>
+            <div>
+              <strong>Dec 2025</strong>
+              <span>Established in Kacyiru, Kigali</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-body fade-up">
+          <div class="eyebrow">Our Story</div>
+          <h2 class="section-title">A Social Business Built for Rwanda's Future</h2>
+          <p class="section-lead">Impactful Solutions Rwanda, CBC is a registered Social Business established by <strong>SOS Children's Villages in Rwanda</strong>. We manage income-generating service units — including schools, a training center, guest house, bakery, farms, and events management — ensuring operational excellence, financial sustainability, and social impact.</p>
+          <div class="mv-cards">
+            <div class="mv-card">
+              <div class="mv-icon">🔭</div>
+              <h4>Our Vision</h4>
+              <p>A self-sustaining ecosystem driving positive social change, empowering communities and ensuring economic opportunities for all.</p>
+            </div>
+            <div class="mv-card">
+              <div class="mv-icon">🎯</div>
+              <h4>Our Mission</h4>
+              <p>Empower communities through quality education, skill-based training, and entrepreneurship — creating growth opportunities and a better future.</p>
+            </div>
+          </div>
+          <button class="btn-primary-solid" onclick="nav('about')">Learn About Us →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-head-row fade-up">
+        <div>
+          <div class="eyebrow">What We Do</div>
+          <h2 class="section-title">Our Business Units &amp; Services</h2>
+          <p class="section-lead">A diverse portfolio of social enterprises generating revenue, creating employment, and delivering essential services.</p>
+        </div>
+        <button class="link-more" onclick="nav('services')">View All Services →</button>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card fade-up" onclick="nav('services')">
+          <div class="srv-card-top"></div>
+          <div class="srv-card-scene">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect width="400" height="180" fill="#0d2240"/>
+              <ellipse cx="200" cy="180" rx="280" ry="80" fill="#1b5e20" opacity=".5"/>
+              <rect x="140" y="60" width="120" height="90" rx="4" fill="#133060"/>
+              <polygon points="125,60 275,60 250,30 150,30" fill="#1565c0" opacity=".8"/>
+              <rect x="178" y="110" width="44" height="40" rx="3" fill="#1976d2"/>
+              <rect x="152" y="78" width="30" height="22" rx="2" fill="#1976d2" opacity=".6"/>
+              <rect x="218" y="78" width="30" height="22" rx="2" fill="#1976d2" opacity=".6"/>
+              <circle cx="90" cy="135" r="12" fill="#e8a020" opacity=".8"/>
+              <circle cx="310" cy="130" r="11" fill="#f5c842" opacity=".8"/>
+              <circle cx="55" cy="100" r="1.5" fill="white" opacity=".5"/>
+              <circle cx="340" cy="80" r="1" fill="white" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="srv-card-body">
+            <div class="srv-icon">🏫</div>
+            <h3>Schools</h3>
+            <p>Quality early childhood and primary education rooted in values, creativity, and academic excellence — nurturing Rwanda's next generation of leaders.</p>
+            <span class="srv-card-link">Learn more →</span>
+          </div>
+        </div>
+        <div class="srv-card green-top fade-up" onclick="nav('services')">
+          <div class="srv-card-top"></div>
+          <div class="srv-card-scene">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect width="400" height="180" fill="#0d3512"/>
+              <ellipse cx="200" cy="180" rx="300" ry="90" fill="#1b5e20" opacity=".7"/>
+              <g transform="translate(120,100)">
+                <line x1="0" y1="0" x2="0" y2="-60" stroke="#388e3c" stroke-width="5"/>
+                <ellipse cx="0" cy="-60" rx="10" ry="22" fill="#43a047"/>
+                <ellipse cx="0" cy="-42" rx="16" ry="7" fill="#66bb6a" transform="rotate(-30)"/>
+              </g>
+              <g transform="translate(180,108)">
+                <line x1="0" y1="0" x2="0" y2="-55" stroke="#388e3c" stroke-width="5"/>
+                <ellipse cx="0" cy="-55" rx="9" ry="18" fill="#43a047"/>
+              </g>
+              <g transform="translate(240,95)">
+                <line x1="0" y1="0" x2="0" y2="-65" stroke="#388e3c" stroke-width="5"/>
+                <ellipse cx="0" cy="-65" rx="10" ry="22" fill="#43a047"/>
+                <ellipse cx="0" cy="-48" rx="17" ry="7" fill="#66bb6a" transform="rotate(25)"/>
+              </g>
+              <g transform="translate(300,102)">
+                <line x1="0" y1="0" x2="0" y2="-58" stroke="#388e3c" stroke-width="5"/>
+                <ellipse cx="0" cy="-58" rx="9" ry="19" fill="#43a047"/>
+              </g>
+              <circle cx="60" cy="112" r="14" fill="#e8a020" opacity=".85"/>
+              <rect x="52" y="127" width="16" height="36" rx="5" fill="#1565c0"/>
+              <circle cx="340" cy="108" r="13" fill="#f5c842" opacity=".85"/>
+              <rect x="333" y="122" width="14" height="32" rx="4" fill="#2e7d32"/>
+              <circle cx="80" cy="50" r="2" fill="white" opacity=".5"/>
+              <circle cx="350" cy="40" r="1.5" fill="white" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="srv-card-body">
+            <div class="srv-icon">🎓</div>
+            <h3>Training Center</h3>
+            <p>Vocational and professional skill-building programs equipping youth and adults with market-relevant competencies for sustainable employment.</p>
+            <span class="srv-card-link">Learn more →</span>
+          </div>
+        </div>
+        <div class="srv-card gold-top fade-up" onclick="nav('services')">
+          <div class="srv-card-top"></div>
+          <div class="srv-card-scene">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect width="400" height="180" fill="#1a2a0a"/>
+              <rect x="100" y="55" width="200" height="125" rx="5" fill="#0d2240"/>
+              <polygon points="85,55 315,55 285,20 115,20" fill="#133060"/>
+              <rect x="175" y="115" width="50" height="65" rx="3" fill="#1565c0"/>
+              <circle cx="215" cy="148" r="4" fill="#e8a020"/>
+              <rect x="115" y="80" width="44" height="32" rx="3" fill="#1976d2" opacity=".6"/>
+              <rect x="241" y="80" width="44" height="32" rx="3" fill="#1976d2" opacity=".6"/>
+              <g fill="#f5c842" opacity=".4">
+                <rect x="120" y="86" width="8" height="6" rx="1"/>
+                <rect x="134" y="86" width="8" height="6" rx="1"/>
+                <rect x="148" y="86" width="8" height="6" rx="1"/>
+                <rect x="246" y="86" width="8" height="6" rx="1"/>
+                <rect x="260" y="86" width="8" height="6" rx="1"/>
+              </g>
+              <ellipse cx="200" cy="180" rx="280" ry="60" fill="#2e7d32" opacity=".3"/>
+              <circle cx="55" cy="90" r="2" fill="white" opacity=".5"/>
+              <circle cx="360" cy="70" r="1.5" fill="white" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="srv-card-body">
+            <div class="srv-icon">🏨</div>
+            <h3>Guest House</h3>
+            <p>A professionally managed accommodation facility providing quality hospitality and generating revenue that funds our social programs.</p>
+            <span class="srv-card-link">Learn more →</span>
+          </div>
+        </div>
+        <div class="srv-card green-top fade-up" onclick="nav('services')">
+          <div class="srv-card-top"></div>
+          <div class="srv-card-scene">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect width="400" height="180" fill="#2b1700"/>
+              <rect x="90" y="70" width="220" height="110" rx="6" fill="#4e342e"/>
+              <polygon points="75,70 325,70 295,38 105,38" fill="#3e2723"/>
+              <rect x="165" y="120" width="70" height="60" rx="4" fill="#6d4c41"/>
+              <circle cx="195" cy="152" r="5" fill="#e8a020"/>
+              <!-- Bakery display window -->
+              <rect x="110" y="88" width="60" height="40" rx="3" fill="#795548"/>
+              <circle cx="130" cy="100" r="8" fill="#e8a020" opacity=".7"/>
+              <circle cx="152" cy="98" r="6" fill="#f5c842" opacity=".6"/>
+              <circle cx="142" cy="112" r="7" fill="#e8a020" opacity=".65"/>
+              <rect x="230" y="88" width="60" height="40" rx="3" fill="#795548"/>
+              <rect x="240" y="96" width="40" height="8" rx="3" fill="#e8a020" opacity=".7"/>
+              <rect x="240" y="110" width="32" height="8" rx="3" fill="#f5c842" opacity=".6"/>
+              <!-- Steam -->
+              <path d="M200 40 Q205 28 200 18" stroke="#e0e0e0" stroke-width="2" fill="none" opacity=".35"/>
+              <path d="M215 42 Q220 30 215 20" stroke="#e0e0e0" stroke-width="2" fill="none" opacity=".3"/>
+              <ellipse cx="200" cy="180" rx="260" ry="50" fill="#1b5e20" opacity=".3"/>
+            </svg>
+          </div>
+          <div class="srv-card-body">
+            <div class="srv-icon">🍞</div>
+            <h3>Bakery</h3>
+            <p>Artisan-quality baked products creating employment opportunities and delivering fresh, nutritious food to our community and beyond.</p>
+            <span class="srv-card-link">Learn more →</span>
+          </div>
+        </div>
+        <div class="srv-card fade-up" onclick="nav('services')">
+          <div class="srv-card-top"></div>
+          <div class="srv-card-scene">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect width="400" height="180" fill="#0d3512"/>
+              <path d="M0 100 Q200 70 400 95 L400 180 L0 180Z" fill="#1b5e20"/>
+              <path d="M0 130 Q200 105 400 125 L400 180 L0 180Z" fill="#2e7d32"/>
+              <!-- Irrigation lines -->
+              <line x1="50" y1="105" x2="350" y2="95" stroke="#1976d2" stroke-width="1.5" opacity=".4" stroke-dasharray="8 5"/>
+              <line x1="50" y1="118" x2="350" y2="108" stroke="#1976d2" stroke-width="1.5" opacity=".3" stroke-dasharray="8 5"/>
+              <!-- Crop rows -->
+              <g opacity=".8">
+                <rect x="70" y="92" width="4" height="22" rx="2" fill="#43a047"/>
+                <ellipse cx="72" cy="88" rx="8" ry="12" fill="#43a047"/>
+                <rect x="110" y="88" width="4" height="24" rx="2" fill="#43a047"/>
+                <ellipse cx="112" cy="83" rx="8" ry="13" fill="#4caf50"/>
+                <rect x="150" y="91" width="4" height="21" rx="2" fill="#43a047"/>
+                <ellipse cx="152" cy="87" rx="7" ry="11" fill="#43a047"/>
+                <rect x="190" y="86" width="4" height="26" rx="2" fill="#4caf50"/>
+                <ellipse cx="192" cy="81" rx="9" ry="14" fill="#43a047"/>
+                <rect x="230" y="90" width="4" height="22" rx="2" fill="#43a047"/>
+                <ellipse cx="232" cy="86" rx="8" ry="12" fill="#4caf50"/>
+                <rect x="270" y="88" width="4" height="24" rx="2" fill="#43a047"/>
+                <ellipse cx="272" cy="83" rx="8" ry="13" fill="#43a047"/>
+                <rect x="310" y="91" width="4" height="21" rx="2" fill="#43a047"/>
+                <ellipse cx="312" cy="87" rx="7" ry="11" fill="#4caf50"/>
+              </g>
+              <circle cx="60" cy="40" r="2" fill="white" opacity=".5"/>
+              <circle cx="200" cy="25" r="1.5" fill="white" opacity=".4"/>
+              <circle cx="350" cy="35" r="2" fill="white" opacity=".4"/>
+              <circle cx="380" cy="50" r="35" fill="#e8a020" opacity=".2"/>
+              <circle cx="380" cy="50" r="22" fill="#f5c842" opacity=".15"/>
+            </svg>
+          </div>
+          <div class="srv-card-body">
+            <div class="srv-icon">🌾</div>
+            <h3>Farms</h3>
+            <p>Sustainable agricultural operations that boost food security, provide hands-on training, and generate income through modern farming practices.</p>
+            <span class="srv-card-link">Learn more →</span>
+          </div>
+        </div>
+        <div class="srv-card gold-top fade-up" onclick="nav('services')">
+          <div class="srv-card-top"></div>
+          <div class="srv-card-scene">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect width="400" height="180" fill="#0a2342"/>
+              <rect x="80" y="65" width="240" height="115" rx="6" fill="#0d2240" opacity=".9"/>
+              <ellipse cx="200" cy="65" rx="130" ry="20" fill="#133060"/>
+              <!-- Decorative lights string -->
+              <path d="M80 65 Q200 40 320 65" stroke="#f5c842" stroke-width="1.5" fill="none" opacity=".6"/>
+              <circle cx="110" cy="57" r="4" fill="#f5c842" opacity=".8"/>
+              <circle cx="150" cy="50" r="4" fill="#e8a020" opacity=".8"/>
+              <circle cx="200" cy="46" r="4" fill="#f5c842" opacity=".8"/>
+              <circle cx="250" cy="50" r="4" fill="#e8a020" opacity=".7"/>
+              <circle cx="290" cy="57" r="4" fill="#f5c842" opacity=".7"/>
+              <!-- Tables -->
+              <rect x="110" y="110" width="60" height="8" rx="2" fill="#5d4037"/>
+              <rect x="118" y="118" width="6" height="22" rx="2" fill="#5d4037"/>
+              <rect x="158" y="118" width="6" height="22" rx="2" fill="#5d4037"/>
+              <rect x="230" y="110" width="60" height="8" rx="2" fill="#5d4037"/>
+              <rect x="238" y="118" width="6" height="22" rx="2" fill="#5d4037"/>
+              <rect x="278" y="118" width="6" height="22" rx="2" fill="#5d4037"/>
+              <!-- People -->
+              <circle cx="140" cy="102" r="10" fill="#e8a020" opacity=".85"/>
+              <circle cx="165" cy="100" r="10" fill="#f5c842" opacity=".8"/>
+              <circle cx="260" cy="102" r="10" fill="#f5c842" opacity=".85"/>
+              <circle cx="285" cy="100" r="10" fill="#e8a020" opacity=".8"/>
+              <!-- Star ceiling -->
+              <circle cx="120" cy="75" r="1.5" fill="#f5c842" opacity=".5"/>
+              <circle cx="200" cy="68" r="1.5" fill="#f5c842" opacity=".4"/>
+              <circle cx="280" cy="75" r="1.5" fill="#f5c842" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="srv-card-body">
+            <div class="srv-icon">🎉</div>
+            <h3>Events Management</h3>
+            <p>Professional planning and execution of corporate and community events — turning occasions into memorable, purpose-driven experiences.</p>
+            <span class="srv-card-link">Learn more →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES STRIP -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head fade-up" style="text-align:center;margin-bottom:0">
+        <div class="eyebrow eyebrow-light" style="justify-content:center">What Guides Us</div>
+        <h2 class="section-title section-title-white">Our Core Values</h2>
+        <p class="section-lead section-lead-light" style="margin:0 auto">Guided by integrity, excellence, and a commitment to people — every decision is rooted in these five principles.</p>
+      </div>
+      <div class="vals-grid">
+        <div class="val-card fade-up"><div class="vi">📚</div><h4>Education for Empowerment</h4><p>Knowledge and skills are the foundation for personal and community growth.</p></div>
+        <div class="val-card fade-up"><div class="vi">🤝</div><h4>Customer Focus</h4><p>Delivering exceptional service, personalized experiences, and value-driven solutions.</p></div>
+        <div class="val-card fade-up"><div class="vi">💡</div><h4>Innovation</h4><p>Embracing creativity and forward-thinking to develop solutions that drive progress.</p></div>
+        <div class="val-card fade-up"><div class="vi">⚖️</div><h4>Integrity</h4><p>Upholding the highest standards of honesty, transparency, and ethical behavior.</p></div>
+        <div class="val-card fade-up"><div class="vi">⭐</div><h4>Excellence</h4><p>Continuously setting and surpassing high standards in everything we do.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT NUMBERS -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="impact-grid">
+        <div class="impact-nums fade-up">
+          <div class="imp-num"><div class="imp-big">6<span class="imp-suffix">+</span></div><p class="imp-lbl">Operational business units driving community welfare</p></div>
+          <div class="imp-num"><div class="imp-big" style="color:var(--green)">SOS</div><p class="imp-lbl">Children's Villages Rwanda — a global legacy of care</p></div>
+          <div class="imp-num"><div class="imp-big" style="color:var(--green)">∞</div><p class="imp-lbl">Opportunities created through education and entrepreneurship</p></div>
+          <div class="imp-num"><div class="imp-big">2025</div><p class="imp-lbl">Established with a long-term vision for Rwanda's prosperity</p></div>
+        </div>
+        <div class="impact-story fade-up">
+          <div class="eyebrow">Our Impact</div>
+          <h2 class="section-title">Driving Change Through Enterprise</h2>
+          <p class="section-lead">At Impactful Solutions Rwanda, CBC, every business unit is a vehicle for social good. Our schools educate future leaders. Our farms feed communities. Our training centers skill tomorrow's workforce.</p>
+          <blockquote>"To create a self-sustaining ecosystem that drives positive social change, empowering communities, fostering sustainability, and ensuring economic opportunities for all."</blockquote>
+          <button class="btn-primary-solid" onclick="nav('about')" style="display:inline-flex;align-items:center;gap:.5rem">Read Our Story →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS PREVIEW -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-head-row fade-up">
+        <div>
+          <div class="eyebrow">Latest Updates</div>
+          <h2 class="section-title">News &amp; Stories</h2>
+        </div>
+        <button class="link-more" onclick="nav('news')">All Stories →</button>
+      </div>
+      <div class="news-grid">
+        <div class="news-card fade-up" onclick="showArticle('1')">
+          <div class="nc-img" style="background:linear-gradient(135deg,#1565c0,#0a2342)"><span class="nc-emoji">🎓</span><div class="nc-cat">Education</div></div>
+          <div class="nc-body">
+            <div class="nc-date">April 15, 2026</div>
+            <div class="nc-title">Empowering 200 Youth Through Vocational Training Programs</div>
+            <div class="nc-excerpt">Our training center completed its latest cohort, equipping young Rwandans with market-ready skills in hospitality, agriculture, and entrepreneurship.</div>
+            <span class="nc-read">Read Story →</span>
+          </div>
+        </div>
+        <div class="news-card fade-up" onclick="showArticle('2')">
+          <div class="nc-img" style="background:linear-gradient(135deg,#2e7d32,#1b5e20)"><span class="nc-emoji">🌾</span><div class="nc-cat">Agriculture</div></div>
+          <div class="nc-body">
+            <div class="nc-date">March 28, 2026</div>
+            <div class="nc-title">Farm Program Achieves First Sustainable Harvest, Benefits 50 Families</div>
+            <div class="nc-excerpt">The ISR farm initiative completed its first full growing season, distributing surplus produce to vulnerable families across Kigali.</div>
+            <span class="nc-read">Read Story →</span>
+          </div>
+        </div>
+        <div class="news-card fade-up" onclick="showArticle('3')">
+          <div class="nc-img" style="background:linear-gradient(135deg,#e8a020,#c56000)"><span class="nc-emoji">🍞</span><div class="nc-cat">Enterprise</div></div>
+          <div class="nc-body">
+            <div class="nc-date">March 10, 2026</div>
+            <div class="nc-title">ISR Bakery Opens New Production Line, Creates 20 New Jobs</div>
+            <div class="nc-excerpt">Expansion of our social enterprise bakery now produces 500 loaves daily, with proceeds funding children's educational programs.</div>
+            <span class="nc-read">Read Story →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="section-sm section-dark">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap">
+      <div>
+        <h2 class="section-title section-title-white" style="margin-bottom:.5rem">Ready to Make an Impact?</h2>
+        <p class="section-lead section-lead-light">Partner with us, support our programs, or learn how you can get involved.</p>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;flex-shrink:0">
+        <button class="btn-gold" onclick="nav('contact')">Get Involved</button>
+        <button class="btn-ghost" onclick="nav('about')">Our Story</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /HOME -->
+
+<!-- ============================================================
+     PAGE: ABOUT
+     ============================================================ -->
+<div id="pg-about" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="ph-bread">Home › <span>About Us</span></div>
+      <h1 class="ph-title">About Impactful Solutions Rwanda</h1>
+      <p class="ph-sub">A registered Social Business established by SOS Children's Villages, driving sustainable community development across Rwanda since December 2025.</p>
+    </div>
+  </div>
+  <section class="section section-white">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-image-block fade-up">
+          <div class="about-img-frame" style="aspect-ratio:4/3">
+            <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <defs><linearGradient id="abg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2342"/><stop offset="100%" stop-color="#1b5e20"/></linearGradient></defs>
+              <rect width="480" height="360" fill="url(#abg2)"/>
+              <ellipse cx="240" cy="360" rx="320" ry="120" fill="#1b5e20" opacity=".5"/>
+              <rect x="160" y="140" width="160" height="130" rx="5" fill="#133060"/>
+              <polygon points="145,140 315,140 285,100 175,100" fill="#1565c0" opacity=".7"/>
+              <rect x="218" y="200" width="44" height="70" rx="3" fill="#1976d2"/>
+              <rect x="172" y="160" width="36" height="28" rx="3" fill="#1976d2" opacity=".5"/>
+              <rect x="272" y="160" width="36" height="28" rx="3" fill="#1976d2" opacity=".5"/>
+              <!-- 4 people in front -->
+              <circle cx="130" cy="270" r="16" fill="#e8a020"/><rect x="122" y="287" width="16" height="38" rx="5" fill="#1565c0"/>
+              <circle cx="175" cy="265" r="14" fill="#f5c842"/><rect x="168" y="280" width="14" height="35" rx="4" fill="#2e7d32"/>
+              <circle cx="305" cy="268" r="15" fill="#e8a020" opacity=".9"/><rect x="297" y="284" width="16" height="36" rx="5" fill="#133060"/>
+              <circle cx="350" cy="263" r="13" fill="#f5c842" opacity=".9"/><rect x="344" y="277" width="12" height="34" rx="4" fill="#2e7d32"/>
+              <circle cx="50" cy="80" r="2" fill="white" opacity=".6"/><circle cx="250" cy="50" r="1.5" fill="white" opacity=".5"/><circle cx="430" cy="70" r="2" fill="white" opacity=".4"/>
+              <rect x="60" y="180" width="8" height="50" rx="3" fill="#5d4037"/>
+              <ellipse cx="64" cy="165" rx="24" ry="28" fill="#2e7d32"/>
+              <ellipse cx="64" cy="157" rx="16" ry="20" fill="#43a047"/>
+            </svg>
+          </div>
+          <div class="about-accent">
+            <div class="aa-icon">📅</div>
+            <div><strong>Dec 2025</strong><span>Officially Registered</span></div>
+          </div>
+        </div>
+        <div class="about-body fade-up">
+          <div class="eyebrow">Organisational Background</div>
+          <h2 class="section-title">Our Story</h2>
+          <p class="section-lead">Impactful Solutions Rwanda, CBC is a registered Social Business established by <strong>SOS Children's Villages in Rwanda</strong> to manage and operate income-generating and service delivery units — including Schools, Training Center and Guest House, Bakery, Farms, and Events Management.</p>
+          <p style="margin-top:1rem;color:var(--gray-600);line-height:1.8;font-size:1rem">The CBC aims to ensure operational excellence, financial sustainability, and social impact while aligning with the mission and vision of the organisation. Impactful Solutions Rwanda was established on <strong>29th December 2025</strong> with offices at Kacyiru – Gasabo in Kigali.</p>
+          <button class="btn-primary-solid" onclick="nav('contact')">Partner With Us →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-head fade-up" style="text-align:center">
+        <div class="eyebrow" style="justify-content:center">Our Foundation</div>
+        <h2 class="section-title">Mission, Vision &amp; Values</h2>
+      </div>
+      <div class="mvv-triptych">
+        <div class="mvv-panel p-mission fade-up">
+          <div class="mvv-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>To empower communities by providing quality education, skill-based training, through our schools, training centers, bakeries, and farms. We nurture knowledge, entrepreneurship, and self-sufficiency, creating opportunities for growth, employment, and a better future for all.</p>
+        </div>
+        <div class="mvv-panel p-vision fade-up">
+          <div class="mvv-icon">🔭</div>
+          <h3>Our Vision</h3>
+          <p>To create a self-sustaining ecosystem that drives positive social change, empowering communities, fostering sustainability, and ensuring economic opportunities for all.</p>
+        </div>
+        <div class="mvv-panel p-values fade-up">
+          <div class="mvv-icon">⭐</div>
+          <h3>Core Values</h3>
+          <ul class="val-list">
+            <li><strong>Education for Empowerment</strong> — Knowledge as foundation</li>
+            <li><strong>Customer Focus</strong> — Exceptional service delivery</li>
+            <li><strong>Innovation</strong> — Forward-thinking solutions</li>
+            <li><strong>Integrity</strong> — Honesty and transparency</li>
+            <li><strong>Excellence</strong> — Highest quality standards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-head fade-up"><div class="eyebrow">Our Leadership</div><h2 class="section-title">The Team Behind ISR</h2></div>
+      <div class="team-grid">
+        <div class="team-card fade-up"><div class="team-avatar">👔</div><h4>Executive Director</h4><p>Strategic Leadership &amp; Governance</p></div>
+        <div class="team-card fade-up"><div class="team-avatar">📊</div><h4>Finance Manager</h4><p>Financial Sustainability</p></div>
+        <div class="team-card fade-up"><div class="team-avatar">🎓</div><h4>Education Director</h4><p>Schools &amp; Training Programs</p></div>
+        <div class="team-card fade-up"><div class="team-avatar">🌱</div><h4>Enterprise Manager</h4><p>Bakery, Farms &amp; Guest House</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     PAGE: SERVICES
+     ============================================================ -->
+<div id="pg-services" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="ph-bread">Home › <span>Services</span></div>
+      <h1 class="ph-title">Our Business Units &amp; Services</h1>
+      <p class="ph-sub">Six interconnected social enterprises generating sustainable revenue to fund community welfare and education programs across Rwanda.</p>
+    </div>
+  </div>
+  <section class="section section-white">
+    <div class="container">
+      <div class="srv-page-grid">
+        <div class="spc fade-up"><div class="spc-accent"></div><div class="spc-body"><div class="spc-icon">🏫</div><h3>Schools</h3><p>Quality early childhood and primary education rooted in Rwandan values, creativity, and academic excellence. Our schools nurture the next generation of leaders while generating revenue that funds child welfare programs.</p><div class="spc-tags"><span class="tag">Early Childhood</span><span class="tag">Primary Education</span><span class="tag">Scholarships</span><span class="tag">STEM</span></div></div></div>
+        <div class="spc green-a fade-up"><div class="spc-accent"></div><div class="spc-body"><div class="spc-icon">🎓</div><h3>Training Center</h3><p>Vocational and professional skill-building programs equipping youth and adults with market-relevant competencies. Courses in hospitality, digital literacy, agriculture, and entrepreneurship run in close partnership with local employers.</p><div class="spc-tags"><span class="tag">Hospitality</span><span class="tag">Agriculture</span><span class="tag">Digital Skills</span><span class="tag">Entrepreneurship</span></div></div></div>
+        <div class="spc gold-a fade-up"><div class="spc-accent"></div><div class="spc-body"><div class="spc-icon">🏨</div><h3>Guest House</h3><p>A professionally managed accommodation facility providing quality hospitality services to visitors, NGOs, and corporate clients. Revenue flows directly into social programs and child welfare initiatives.</p><div class="spc-tags"><span class="tag">Accommodation</span><span class="tag">Conferencing</span><span class="tag">Hospitality</span></div></div></div>
+        <div class="spc green-a fade-up"><div class="spc-accent"></div><div class="spc-body"><div class="spc-icon">🍞</div><h3>Bakery</h3><p>Artisan-quality baked products crafted with care. Our bakery creates sustainable employment, provides training for young people, and supplies fresh products to local markets, hotels, and our own Guest House and school feeding programs.</p><div class="spc-tags"><span class="tag">Artisan Breads</span><span class="tag">Pastries</span><span class="tag">Catering</span><span class="tag">Employment</span></div></div></div>
+        <div class="spc fade-up"><div class="spc-accent"></div><div class="spc-body"><div class="spc-icon">🌾</div><h3>Farms</h3><p>Sustainable agricultural operations using organic inputs, water conservation, and intercropping strategies. The farm boosts food security, provides hands-on training, and distributes surplus produce to vulnerable families in Kigali.</p><div class="spc-tags"><span class="tag">Organic Farming</span><span class="tag">Food Security</span><span class="tag">Agri Training</span><span class="tag">Poultry</span></div></div></div>
+        <div class="spc gold-a fade-up"><div class="spc-accent"></div><div class="spc-body"><div class="spc-icon">🎉</div><h3>Events Management</h3><p>Professional planning and execution of corporate events, community gatherings, conferences, and celebrations. Our team delivers memorable, purpose-driven experiences while generating vital revenue for our social programs.</p><div class="spc-tags"><span class="tag">Corporate Events</span><span class="tag">Conferences</span><span class="tag">Community Events</span><span class="tag">Celebrations</span></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     PAGE: NEWS
+     ============================================================ -->
+<div id="pg-news" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="ph-bread">Home › <span>News &amp; Stories</span></div>
+      <h1 class="ph-title">News &amp; Impact Stories</h1>
+      <p class="ph-sub">Stories of change, enterprise milestones, and community impact from across our social business operations.</p>
+    </div>
+  </div>
+  <section class="section section-white">
+    <div class="container">
+      <div class="cat-filters">
+        <button class="cf active" onclick="filterNews(this,'all')">All Stories</button>
+        <button class="cf" onclick="filterNews(this,'education')">Education</button>
+        <button class="cf" onclick="filterNews(this,'agriculture')">Agriculture</button>
+        <button class="cf" onclick="filterNews(this,'enterprise')">Enterprise</button>
+        <button class="cf" onclick="filterNews(this,'community')">Community</button>
+        <button class="cf" onclick="filterNews(this,'press')">Press Releases</button>
+      </div>
+      <div class="news-page-grid" id="newsGrid">
+        <div class="news-card fade-up" data-cat="education" onclick="showArticle('1')"><div class="nc-img" style="background:linear-gradient(135deg,#1565c0,#0a2342)"><span class="nc-emoji">🎓</span><div class="nc-cat">Education</div></div><div class="nc-body"><div class="nc-date">April 15, 2026</div><div class="nc-title">Empowering 200 Youth Through Vocational Training Programs</div><div class="nc-excerpt">Our training center completed its latest cohort, equipping young Rwandans with market-ready skills.</div><span class="nc-read">Read Story →</span></div></div>
+        <div class="news-card fade-up" data-cat="agriculture" onclick="showArticle('2')"><div class="nc-img" style="background:linear-gradient(135deg,#2e7d32,#1b5e20)"><span class="nc-emoji">🌾</span><div class="nc-cat">Agriculture</div></div><div class="nc-body"><div class="nc-date">March 28, 2026</div><div class="nc-title">Farm Program Achieves First Sustainable Harvest, Benefits 50 Families</div><div class="nc-excerpt">The ISR farm initiative completed its first full growing season, distributing produce to vulnerable families.</div><span class="nc-read">Read Story →</span></div></div>
+        <div class="news-card fade-up" data-cat="enterprise" onclick="showArticle('3')"><div class="nc-img" style="background:linear-gradient(135deg,#e8a020,#c56000)"><span class="nc-emoji">🍞</span><div class="nc-cat">Enterprise</div></div><div class="nc-body"><div class="nc-date">March 10, 2026</div><div class="nc-title">ISR Bakery Opens New Production Line, Creates 20 New Jobs</div><div class="nc-excerpt">Expansion of our social enterprise bakery now produces 500 loaves daily.</div><span class="nc-read">Read Story →</span></div></div>
+        <div class="news-card fade-up" data-cat="community" onclick="showArticle('4')"><div class="nc-img" style="background:linear-gradient(135deg,#0a2342,#1565c0)"><span class="nc-emoji">🤝</span><div class="nc-cat">Community</div></div><div class="nc-body"><div class="nc-date">February 20, 2026</div><div class="nc-title">Community Empowerment Initiative Reaches 300 Families in Gasabo</div><div class="nc-excerpt">Our initiative delivered financial literacy workshops and entrepreneurship training to vulnerable communities.</div><span class="nc-read">Read Story →</span></div></div>
+        <div class="news-card fade-up" data-cat="press" onclick="showArticle('5')"><div class="nc-img" style="background:linear-gradient(135deg,#133060,#0a2342)"><span class="nc-emoji">📋</span><div class="nc-cat">Press Release</div></div><div class="nc-body"><div class="nc-date">January 15, 2026</div><div class="nc-title">Impactful Solutions Rwanda, CBC Officially Registered as Social Business</div><div class="nc-excerpt">A historic milestone for SOS Children's Villages Rwanda and sustainable community development.</div><span class="nc-read">Read Story →</span></div></div>
+        <div class="news-card fade-up" data-cat="education" onclick="showArticle('6')"><div class="nc-img" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)"><span class="nc-emoji">🏫</span><div class="nc-cat">Education</div></div><div class="nc-body"><div class="nc-date">January 5, 2026</div><div class="nc-title">New School Year Begins with Expanded Enrollment and New Scholarships</div><div class="nc-excerpt">ISR schools welcome a record number of students with new scholarship opportunities.</div><span class="nc-read">Read Story →</span></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     PAGE: ARTICLE
+     ============================================================ -->
+<div id="pg-article" class="page">
+  <div class="article-page-hero">
+    <div class="container">
+      <div class="art-cat-badge" id="artCatBadge"></div>
+      <h1 class="art-hero-title" id="artTitle"></h1>
+      <div class="art-meta"><span id="artDate"></span><span>By <strong id="artAuthor"></strong></span></div>
+    </div>
+  </div>
+  <div class="article-layout">
+    <div class="art-content" id="artBody"></div>
+    <div class="art-sidebar">
+      <div class="sb-title">Related Stories</div>
+      <div class="rel-card" onclick="showArticle('1')"><div class="rel-card-body"><div class="rel-cat">Education</div><h4>Empowering 200 Youth Through Vocational Training</h4></div></div>
+      <div class="rel-card" onclick="showArticle('2')"><div class="rel-card-body"><div class="rel-cat">Agriculture</div><h4>Farm Program Achieves First Sustainable Harvest</h4></div></div>
+      <div class="rel-card" onclick="showArticle('3')"><div class="rel-card-body"><div class="rel-cat">Enterprise</div><h4>ISR Bakery Opens New Production Line</h4></div></div>
+      <div class="sb-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get the latest news and impact stories delivered to your inbox.</p>
+        <input type="email" placeholder="Your email address"/>
+        <button class="btn-sub">Subscribe →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: CATEGORIES
+     ============================================================ -->
+<div id="pg-categories" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="ph-bread">Home › <span>Categories</span></div>
+      <h1 class="ph-title">Browse by Category</h1>
+      <p class="ph-sub">Explore our news and stories organised by theme.</p>
+    </div>
+  </div>
+  <section class="section section-white">
+    <div class="container">
+      <div class="cats-grid">
+        <div class="cat-card fade-up" onclick="goToCategory('education')"><div class="cat-card-top" style="background:linear-gradient(135deg,#1565c0,#0a2342)"><span style="font-size:3rem;z-index:2;position:relative">🎓</span></div><div class="cat-card-body"><h3>Education</h3><p>Schools, training programs, youth empowerment</p><span class="cat-badge">3 Stories</span></div></div>
+        <div class="cat-card fade-up" onclick="goToCategory('agriculture')"><div class="cat-card-top" style="background:linear-gradient(135deg,#2e7d32,#1b5e20)"><span style="font-size:3rem;z-index:2;position:relative">🌾</span></div><div class="cat-card-body"><h3>Agriculture</h3><p>Farms, food security, rural development</p><span class="cat-badge">1 Story</span></div></div>
+        <div class="cat-card fade-up" onclick="goToCategory('enterprise')"><div class="cat-card-top" style="background:linear-gradient(135deg,#e8a020,#c56000)"><span style="font-size:3rem;z-index:2;position:relative">🍞</span></div><div class="cat-card-body"><h3>Enterprise</h3><p>Bakery, guest house, business growth</p><span class="cat-badge">1 Story</span></div></div>
+        <div class="cat-card fade-up" onclick="goToCategory('community')"><div class="cat-card-top" style="background:linear-gradient(135deg,#133060,#1565c0)"><span style="font-size:3rem;z-index:2;position:relative">🤝</span></div><div class="cat-card-body"><h3>Community</h3><p>Empowerment, outreach, family support</p><span class="cat-badge">1 Story</span></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     PAGE: CONTACT
+     ============================================================ -->
+<div id="pg-contact" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="ph-bread">Home › <span>Contact</span></div>
+      <h1 class="ph-title">Get In Touch</h1>
+      <p class="ph-sub">Ready to partner, invest, or get involved? We'd love to hear from you. Reach out and let's create impact together.</p>
+    </div>
+  </div>
+  <section class="section section-white">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="fade-up">
+          <div class="eyebrow">Contact Information</div>
+          <h2 class="section-title">Let's Build Together</h2>
+          <p class="section-lead">Whether you're interested in our educational programs, business partnerships, or community initiatives — we welcome every conversation.</p>
+          <div style="margin-top:2rem">
+            <div class="ci-card"><div class="ci-icon">📍</div><div><h4>Our Office</h4><p>Kacyiru – Gasabo, Kigali, Rwanda</p></div></div>
+            <div class="ci-card"><div class="ci-icon">📅</div><div><h4>Established</h4><p>29th December 2025 — proudly serving Rwanda</p></div></div>
+            <div class="ci-card"><div class="ci-icon">🌍</div><div><h4>Affiliated With</h4><p>SOS Children's Villages Rwanda — global mission, local impact</p></div></div>
+            <div class="ci-card"><div class="ci-icon">💼</div><div><h4>Partnerships</h4><p>Open to business, investment, and programme collaborations</p></div></div>
+          </div>
+        </div>
+        <div class="cf-wrap fade-up">
+          <h3>Send a Message</h3>
+          <div class="form-row">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@example.com"/></div>
+          <div class="fg"><label>Area of Interest</label><select><option value="">— Select a service —</option><option>Schools / Education</option><option>Training Center</option><option>Guest House</option><option>Bakery</option><option>Farms</option><option>Events Management</option><option>General Partnership</option></select></div>
+          <div class="fg"><label>Message</label><textarea placeholder="Tell us how we can work together…"></textarea></div>
+          <button class="btn-send" id="sendBtn">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="logo_impactfull_solution.png" alt="ISR" onerror="this.style.display='none'"/>
+        <div class="footer-logo-text">
+          <div class="ft1">Impactful Solutions Rwanda, CBC</div>
+          <div class="ft2">Social Business · Est. 2025</div>
+        </div>
+      </div>
+      <p>A registered Social Business established by SOS Children's Villages in Rwanda. Operating income-generating units that fund community programs and child welfare.</p>
+      <p class="footer-tagline">"Where Children Thrive and Communities Rise"</p>
+      <div class="socials">
+        <a class="social-btn" title="LinkedIn">in</a>
+        <a class="social-btn" title="Twitter">𝕏</a>
+        <a class="social-btn" title="Facebook">f</a>
+        <a class="social-btn" title="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a onclick="nav('services')">Schools</a></li>
+        <li><a onclick="nav('services')">Training Center</a></li>
+        <li><a onclick="nav('services')">Guest House</a></li>
+        <li><a onclick="nav('services')">Bakery</a></li>
+        <li><a onclick="nav('services')">Farms</a></li>
+        <li><a onclick="nav('services')">Events Management</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Organisation</h5>
+      <ul>
+        <li><a onclick="nav('about')">About Us</a></li>
+        <li><a onclick="nav('about')">Mission &amp; Vision</a></li>
+        <li><a onclick="nav('about')">Core Values</a></li>
+        <li><a onclick="nav('about')">Leadership</a></li>
+        <li><a onclick="nav('contact')">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>News &amp; Info</h5>
+      <ul>
+        <li><a onclick="nav('news')">Latest News</a></li>
+        <li><a onclick="nav('categories')">Categories</a></li>
+        <li><a onclick="nav('news')">Press Releases</a></li>
+        <li><a onclick="nav('contact')">Contact Us</a></li>
+        <li><a onclick="nav('contact')">Get Involved</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Impactful Solutions Rwanda, CBC. All rights reserved. A Social Business by SOS Children's Villages Rwanda.</p>
+    <p>Kacyiru – Gasabo, Kigali, Rwanda</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ---- SLIDESHOW ---- */
+let currentSlide = 0;
+const totalSlides = 4;
+const SLIDE_DURATION = 6000;
+let slideTimer = null;
+let progressTimer = null;
+
+function goToSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.slide-dot');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (n + totalSlides) % totalSlides;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  resetProgress();
+}
+
+function moveSlide(dir) {
+  clearTimeout(slideTimer);
+  goToSlide(currentSlide + dir);
+  startAutoPlay();
+}
+
+function resetProgress() {
+  const bar = document.getElementById('slideProgress');
+  bar.style.transition = 'none';
+  bar.style.width = '0%';
+  setTimeout(() => {
+    bar.style.transition = `width ${SLIDE_DURATION}ms linear`;
+    bar.style.width = '100%';
+  }, 50);
+}
+
+function startAutoPlay() {
+  clearTimeout(slideTimer);
+  slideTimer = setTimeout(() => {
+    goToSlide(currentSlide + 1);
+    startAutoPlay();
+  }, SLIDE_DURATION);
+}
+
+// Init slideshow
+resetProgress();
+startAutoPlay();
+
+/* ---- ARTICLES DATA ---- */
+const ARTICLES = {
+  '1': {title:'Empowering 200 Youth Through Vocational Training Programs',date:'April 15, 2026',cat:'Education',author:'ISR Communications Team',body:`<p>Impactful Solutions Rwanda, CBC is proud to announce the successful completion of its latest vocational training cohort, with over <strong>200 young Rwandans</strong> graduating with market-ready skills across hospitality, agriculture, digital literacy, and entrepreneurship.</p><h2>Building Skills for Tomorrow</h2><p>The training programs, conducted at our Training Center in Kacyiru, Kigali, ran for three months and were designed in close collaboration with local employers to ensure graduates have the skills most in demand across Rwanda's growing economy.</p><blockquote>"This program changed my life. I came in with no formal skills and left with the confidence and knowledge to start my own catering business." — Graduate, Hospitality Cohort 2026</blockquote><p>Each participant received theoretical instruction and hands-on practical experience, with many completing internships at ISR's own service units.</p><h2>Pathways to Employment</h2><p>Of the 200 graduates, over <strong>60% have already secured employment</strong> or started their own small businesses.</p><button class="art-back" onclick="nav('news')">← Back to News</button>`},
+  '2': {title:'Farm Program Achieves First Sustainable Harvest, Benefits 50 Families',date:'March 28, 2026',cat:'Agriculture',author:'ISR Farm Team',body:`<p>The first full growing season of the Impactful Solutions Rwanda Farm Program concluded with a bountiful and sustainable harvest that directly benefited over <strong>50 vulnerable families</strong> in the greater Kigali area.</p><h2>A Season of Growth</h2><p>The ISR Farm operates on principles of sustainable agriculture, using organic inputs, water conservation techniques, and intercropping strategies to maximise yield while protecting the environment.</p><blockquote>"The produce we received from ISR Farm helped feed our family during a difficult time. We are truly grateful." — Beneficiary Family, Gasabo District</blockquote><p>Beyond distributing produce, the farm served as a living classroom for agricultural trainees learning modern farming practices.</p><button class="art-back" onclick="nav('news')">← Back to News</button>`},
+  '3': {title:'ISR Bakery Opens New Production Line, Creates 20 New Jobs',date:'March 10, 2026',cat:'Enterprise',author:'ISR Business Development',body:`<p>Impactful Solutions Rwanda's social enterprise bakery expanded operations with a new production line, increasing daily output to over <strong>500 loaves of artisan bread</strong> and creating 20 full-time employment positions.</p><h2>A Recipe for Social Impact</h2><p>The ISR Bakery was designed as a dual-purpose enterprise: commercially viable and a training ground for youth learning food production and business operations.</p><blockquote>"Working at the bakery taught me not just how to bake, but how to run a business." — ISR Bakery Staff Member</blockquote><h2>Community Impact</h2><p>All profits go directly to funding children's education and community welfare initiatives — making every purchase an act of social investment.</p><button class="art-back" onclick="nav('news')">← Back to News</button>`},
+  '4': {title:'Community Empowerment Initiative Reaches 300 Families in Gasabo',date:'February 20, 2026',cat:'Community',author:'ISR Community Team',body:`<p>The Impactful Solutions Rwanda Community Empowerment Initiative has now reached over <strong>300 families in Gasabo District</strong>, delivering financial literacy workshops, entrepreneurship training, and psychosocial support.</p><h2>Transforming Lives, One Family at a Time</h2><p>The six-week program equips participants with practical skills in budgeting, savings, and small business planning.</p><blockquote>"Before this program, I didn't know how to save money or plan for the future. Now I have a savings group with my neighbours." — Program Participant, Gasabo</blockquote><h2>Expanding Our Reach</h2><p>ISR plans to expand the initiative to two additional districts in 2026, reaching an estimated <strong>1,000 more families</strong> by year end.</p><button class="art-back" onclick="nav('news')">← Back to News</button>`},
+  '5': {title:'Impactful Solutions Rwanda, CBC Officially Registered as Social Business',date:'January 15, 2026',cat:'Press Release',author:'ISR Communications',body:`<p>Impactful Solutions Rwanda, CBC is pleased to announce its <strong>official registration as a Social Business in Rwanda</strong>, marking a historic milestone for SOS Children's Villages Rwanda.</p><h2>A New Model for Social Impact</h2><p>Established on 29th December 2025, ISR CBC was created to manage and operate income-generating service delivery units that fund the wider social mission of SOS Children's Villages in Rwanda.</p><blockquote>"This is not just a business registration. It is the launch of a new era for social enterprise in Rwanda." — ISR Leadership</blockquote><button class="art-back" onclick="nav('news')">← Back to News</button>`},
+  '6': {title:'New School Year Begins with Expanded Enrollment and New Scholarships',date:'January 5, 2026',cat:'Education',author:'ISR School Administration',body:`<p>Impactful Solutions Rwanda's schools welcomed a <strong>record number of students</strong> for the new academic year, with expanded enrollment capacity and new scholarship opportunities for children from vulnerable families.</p><h2>Quality Education for Every Child</h2><p>New facilities include expanded classrooms, a modern computer lab, and improved sports facilities — made possible through reinvestment of profits from ISR's social enterprises.</p><blockquote>"We believe every child deserves access to excellent education, regardless of their family's economic circumstances." — ISR School Director</blockquote><button class="art-back" onclick="nav('news')">← Back to News</button>`}
+};
+
+/* ---- SPA NAVIGATION ---- */
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('pg-' + page);
+  if (el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(() => initFadeUp(), 100);
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+function showArticle(id) {
+  const a = ARTICLES[id];
+  if (!a) return;
+  document.getElementById('artCatBadge').textContent = a.cat;
+  document.getElementById('artTitle').textContent = a.title;
+  document.getElementById('artDate').textContent = a.date;
+  document.getElementById('artAuthor').textContent = a.author;
+  document.getElementById('artBody').innerHTML = a.body;
+  nav('article');
+}
+
+function filterNews(btn, cat) {
+  document.querySelectorAll('.cf').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#newsGrid .news-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+function goToCategory(cat) {
+  nav('news');
+  setTimeout(() => {
+    const tabs = document.querySelectorAll('.cf');
+    tabs.forEach(t => t.classList.remove('active'));
+    const match = Array.from(tabs).find(t => t.textContent.toLowerCase().trim().startsWith(cat)) || tabs[0];
+    if (match) match.classList.add('active');
+    document.querySelectorAll('#newsGrid .news-card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+    });
+  }, 80);
+}
+
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('elevated', window.scrollY > 30);
+});
+
+function initFadeUp() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.fade-up:not(.in)').forEach(el => obs.observe(el));
+}
+initFadeUp();
+
+document.getElementById('sendBtn').addEventListener('click', function() {
+  this.textContent = '✓ Message Sent!';
+  this.style.background = 'var(--green)';
+  setTimeout(() => { this.textContent = 'Send Message →'; this.style.background=''; }, 3000);
+});
+</script>
+</body>
+</html>
